@@ -1,0 +1,52 @@
+{
+  "board": "6x6_k4",
+  "soundness_mismatches": 0,
+  "order_min_depth": 2,
+  "ordering_net": [
+    108,
+    32,
+    36
+  ],
+  "games": 240,
+  "rows": {
+    "1ms": {
+      "result": {
+        "win": 122,
+        "draw": 0,
+        "loss": 118
+      },
+      "games": 240,
+      "plain_ply": 1.02,
+      "ordered_ply": 1.02,
+      "nodes_d3_plain": 2186.475,
+      "nodes_d3_ordered": 1156.075,
+      "cache_hit_pct": 49.8
+    },
+    "5ms": {
+      "result": {
+        "win": 116,
+        "draw": 11,
+        "loss": 113
+      },
+      "games": 240,
+      "plain_ply": 2.05,
+      "ordered_ply": 2.3,
+      "nodes_d3_plain": 2186.475,
+      "nodes_d3_ordered": 1156.075,
+      "cache_hit_pct": 64.8
+    },
+    "20ms": {
+      "result": {
+        "win": 117,
+        "draw": 14,
+        "loss": 109
+      },
+      "games": 240,
+      "plain_ply": 2.62,
+      "ordered_ply": 3.6,
+      "nodes_d3_plain": 2186.475,
+      "nodes_d3_ordered": 1156.075,
+      "cache_hit_pct": 56.3
+    }
+  }
+}

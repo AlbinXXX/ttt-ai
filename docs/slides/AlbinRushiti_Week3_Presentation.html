@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Tic-Tac-Toe AI</title><style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; color: #202124; }
+.slide {
+  position: relative; width: 1280px; height: 720px; padding: 64px 86px 70px;
+  page-break-after: always; break-after: page; overflow: hidden; background: #fff;
+}
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.eyebrow {
+  position: absolute; top: 40px; left: 86px; font-size: 13px; letter-spacing: .14em;
+  color: #7a8290; font-weight: 400;
+}
+.pageno {
+  position: absolute; top: 40px; right: 86px; font-size: 13px; letter-spacing: .07em;
+  color: #9aa1ab; font-variant-numeric: tabular-nums;
+}
+.rule { position: absolute; top: 66px; left: 86px; right: 86px; height: 1px; background: #e8eaed; }
+
+h1 { margin: 34px 0 0; font-size: 36px; line-height: 1.18; font-weight: 700; letter-spacing: -.012em; }
+.lead { margin: 20px 0 0; font-size: 19px; line-height: 1.45; color: #3c4043; max-width: 980px; }
+.note {
+  position: absolute; left: 86px; right: 86px; bottom: 44px;
+  font-size: 15px; color: #5f6368; line-height: 1.4;
+}
+.accent { color: #1a73e8; font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+th {
+  text-align: left; font-size: 14px; font-weight: 700; color: #5f6368; padding: 0 18px 10px 0;
+  border-bottom: 1px solid #dadce0; letter-spacing: .01em;
+}
+td { padding: 14px 18px 14px 0; border-bottom: 1px solid #ecedef; vertical-align: top;
+     font-size: 16.5px; line-height: 1.42; }
+tr:last-child td { border-bottom: 0; }
+td.k { width: 262px; font-weight: 700; color: #202124; }
+td.num { font-variant-numeric: tabular-nums; }
+.t3 td.k { width: 230px; }
+table.compact td { padding: 10px 16px 10px 0; font-size: 15.5px; }
+table.compact th { font-size: 13px; }
+table.tight td { padding: 8px 14px 8px 0; font-size: 14.5px; }
+table.tight th { font-size: 12.5px; }
+
+/* ---------------------------------------------------------- title slide */
+.title-slide { display: flex; flex-direction: column; justify-content: center; }
+.title-slide h1 { font-size: 60px; margin: 0; letter-spacing: -.02em; }
+.title-slide .sub { margin-top: 14px; font-size: 25px; color: #3c4043; font-weight: 400; }
+.title-slide .lead { margin-top: 38px; font-size: 20px; color: #5f6368; }
+.title-slide .byline {
+  position: absolute; left: 86px; bottom: 56px; font-size: 15px; color: #5f6368;
+}
+.title-slide .hair { width: 72px; height: 4px; background: #1a73e8; margin: 34px 0 0; }
+
+figure { margin: 20px 0 0; text-align: center; }
+figure img { max-width: 100%; max-height: 452px; border: 1px solid #dadce0; border-radius: 6px; }
+figcaption { margin-top: 12px; font-size: 14px; color: #5f6368; }
+.two-up { display: flex; gap: 22px; margin-top: 24px; }
+.two-up figure { flex: 1; margin: 0; }
+.two-up img { max-height: 372px; }
+
+.kpi { display: flex; gap: 18px; margin-top: 30px; }
+.kpi div {
+  flex: 1; border: 1px solid #dadce0; border-radius: 8px; padding: 18px 20px; background: #f8f9fa;
+}
+.kpi strong { display: block; font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi span { display: block; margin-top: 6px; font-size: 14px; color: #5f6368; line-height: 1.35; }
+</style></head><body><section class="slide title-slide"><div class="eyebrow">WEEK THREE</div><h1>Tic-Tac-Toe AI</h1><div class="sub">Week 3 &middot; Functional prototype</div><div class="hair"></div><div class="lead">A playable game in which a trained network chooses every move</div><div class="byline">Individual project &middot; ECS-609 &middot; Tetovo group</div></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">02 / 11</div><div class="rule"></div><h1>My commitment for week 3</h1><table class=""><tr><td class="k">Objective</td><td>Train the classifier on the week 2 dataset and demonstrate a complete workflow from a clicked cell to a model-chosen reply.</td></tr><tr><td class="k">Prerequisite</td><td>The labelled dataset and the baselines from week 2, which are working.</td></tr><tr><td class="k">The 8-hour plan</td><td>3 hours for training, 3 for the model host and the game clients, 2 for validation and error handling.</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">03 / 11</div><div class="rule"></div><h1>The trained model</h1><div class="kpi"><div><strong>27-128-128-9</strong><span>fully connected, ReLU</span></div><div><strong>21,257</strong><span>parameters</span></div><div><strong>13.5 s</strong><span>to train on the host</span></div><div><strong>100%</strong><span>optimal-move accuracy</span></div></div><table class=""><tr><td class="k">Training</td><td>Masked softmax cross-entropy against the week 2 target distributions, full-batch Adam, learning rate 0.003, 4,000 epochs, fixed seed.</td></tr><tr><td class="k">Masking</td><td>Occupied cells are removed before the softmax, so the network can never propose an illegal move.</td></tr><tr><td class="k">Accuracy</td><td>On all 4,520 positions the model&#x27;s highest-probability move is a minimax-optimal move. This is a training-set figure by construction, as explained in week 2.</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">04 / 11</div><div class="rule"></div><h1>System architecture</h1><div class="lead">The model is hosted on a separate machine. The game client never loads the weights.</div><table class="t3"><tr><th>Component</th><th>Where it runs</th><th>Responsibility</th></tr><tr><td>Browser or terminal client</td><td>My laptop</td><td>Draws the board, enforces the rules of the game, shows the model&#x27;s reasoning</td></tr><tr><td>Local HTTP server</td><td>My laptop</td><td>Serves the page and forwards each position to the model host</td></tr><tr><td>Model host</td><td>Mac mini, Apple M4</td><td>Loads the trained weights once and answers one position per request</td></tr><tr><td>Transport</td><td>One long-lived SSH process</td><td>A single JSON line in, a single JSON line out, per move</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">05 / 11</div><div class="rule"></div><h1>The request protocol</h1><table class="t3 compact"><tr><th>Request</th><th>Input</th><th>Response</th></tr><tr><td>ping</td><td>none</td><td>Model architecture, parameter count, accuracy and host name</td></tr><tr><td>move</td><td>Board of nine digits and a difficulty</td><td>Chosen cell, full probability vector, confidence, temperature, and whether the move was optimal</td></tr><tr><td>analyze</td><td>Board of nine digits</td><td>Exact minimax score per legal move and the model&#x27;s distribution at each difficulty</td></tr></table><div class="note">Every response states whether the move it just made was optimal, so the client can label the model&#x27;s own mistakes in front of the player.</div></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">06 / 11</div><div class="rule"></div><h1>Input validation and error handling</h1><table class="t3 compact"><tr><th>Condition</th><th>Handling</th><th>Verified</th></tr><tr><td>Board that is not nine characters of 0, 1 or 2</td><td>Rejected before it reaches the model</td><td>PASS</td></tr><tr><td>Cell value outside the allowed set</td><td>Rejected with an explicit error</td><td>PASS</td></tr><tr><td>Unknown difficulty name</td><td>Rejected, no move returned</td><td>PASS</td></tr><tr><td>Position that is already won</td><td>Rejected; no move exists in a finished game</td><td>PASS</td></tr><tr><td>Full board</td><td>Rejected for the same reason</td><td>PASS</td></tr><tr><td>SSH pipe lost mid-game</td><td>Reported in the interface as unreachable, the game is not left silently frozen</td><td>PASS</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">07 / 11</div><div class="rule"></div><h1>The prototype</h1><figure><img src="../shots/02_hard_probs.png"><figcaption>The browser client. The model has replied to the opening move; each empty cell shows the probability the network assigned to it before the move was played.</figcaption></figure></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">08 / 11</div><div class="rule"></div><h1>What the interface shows</h1><table class=""><tr><td class="k">Move provenance</td><td>Every model move is logged with its confidence, its temperature, whether it was optimal, the inference time and the SSH round trip.</td></tr><tr><td class="k">Probability map</td><td>The distribution is drawn on the board for the position the model actually reasoned about, not the position after its move.</td></tr><tr><td class="k">Position analysis</td><td>A player can ask for the exact minimax score of every legal move beside the model&#x27;s own view, which makes the model&#x27;s errors visible rather than hidden.</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">09 / 11</div><div class="rule"></div><h1>Measured latency</h1><div class="kpi"><div><strong>0.0099 ms</strong><span>the forward pass alone</span></div><div><strong>0.2-0.5 ms</strong><span>a full request on the host</span></div><div><strong>~90 ms</strong><span>SSH round trip, end to end</span></div></div><div class="note">A one-off 1.3 s connection setup is paid once per session, not per move. The network cost dominates the model cost by four orders of magnitude, which is the practical argument for one persistent connection instead of one SSH call per move.</div></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">10 / 11</div><div class="rule"></div><h1>Week 3 deliverables and evidence</h1><table class="t3"><tr><th>Artifact</th><th>Content</th><th>Status</th></tr><tr><td>train.py and model weights</td><td>Reproducible training with a fixed seed</td><td>Working</td></tr><tr><td>serve.py</td><td>Model host with the three-command protocol</td><td>Working</td></tr><tr><td>Browser and terminal clients</td><td>Complete playable game, three difficulties</td><td>Working</td></tr><tr><td>Validation tests</td><td>Six rejection cases, all passing</td><td>Recorded</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK THREE</div><div class="pageno">11 / 11</div><div class="rule"></div><h1>My report to the class</h1><table class=""><tr><td class="k">COMPLETED</td><td>The prototype plays a complete game. The network selects every move it makes, with no search at play time.</td></tr><tr><td class="k">EVIDENCE</td><td>Live demonstration, the screenshot above, the protocol transcripts and the validation cases.</td></tr><tr><td class="k">NEXT STEP</td><td>By week 4 I will report measured results: accuracy, difficulty separation, and the outcome of 2,000 games per matchup against both baselines.</td></tr></table></section></body></html>

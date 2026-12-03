@@ -1,0 +1,19 @@
+
+5x5_k4 -- can the network beat the search it copied?
+hybrid = policy orders the moves, searches only its top 5, depth 2
+
+COST PER MOVE
+  classifier alone             0.0691 ms         0 nodes
+  policy + search              1.7286 ms        37 nodes
+  plain alpha-beta d2          3.7138 ms        82 nodes
+  plain alpha-beta d4        116.5475 ms      2340 nodes
+  plain alpha-beta d6        1733.0604 ms     39564 nodes
+
+HEAD TO HEAD, 100 games each (win / draw / loss for the first named)
+  classifier alone   vs alpha-beta d2    1.0 / 9.0 / 90.0
+  policy + search    vs alpha-beta d2    17.0 / 36.0 / 47.0
+  classifier alone   vs alpha-beta d4    6.0 / 11.0 / 83.0
+  policy + search    vs alpha-beta d4    26.0 / 27.0 / 47.0
+  classifier alone   vs alpha-beta d6    19.0 / 4.0 / 77.0
+  policy + search    vs alpha-beta d6    29.0 / 26.0 / 45.0
+  policy + search    vs classifier alone  83.0 / 10.0 / 7.0

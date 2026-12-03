@@ -1,0 +1,8 @@
+1. alpha-beta vs plain minimax on 392 3x3 positions: same value and best move
+2. m,n,k engine vs the original ttt.py oracle: 365/365 positions agree
+3. alpha-beta vs plain minimax on 12 4x4 endgames: same value
+4. nodes to solve an empty 3x3: minimax 549945, alpha-beta 3262 (169x fewer)
+5. fast win check vs full board scan: 0 disagreements
+
+all search baselines verified
+

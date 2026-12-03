@@ -1,0 +1,35 @@
+case,group,description,expected,actual,result
+A1,rules,row win detected,1,1,PASS
+A2,rules,diagonal win detected,2,2,PASS
+A3,rules,no winner on empty board,0,0,PASS
+A4,rules,full board with no line is a draw,"(True, 0)","(True, 0)",PASS
+A5,rules,X moves on even plies,1,1,PASS
+A6,rules,O moves after one X,2,2,PASS
+B1,oracle,empty board is a draw with perfect play,0,0,PASS
+B2,oracle,takes the immediate win at cell 3,[2],[2],PASS
+B3,oracle,blocks the opponent's immediate win,[2],[2],PASS
+B4,oracle,prefers the faster of two wins,True,True,PASS
+B5,oracle,all 9 opening moves draw,"[0, 1, 2, 3, 4, 5, 6, 7, 8]","[0, 1, 2, 3, 4, 5, 6, 7, 8]",PASS
+C1,dataset,reachable non-terminal positions,4520,4520,PASS
+C2,dataset,no duplicate positions,4520,4520,PASS
+C3,dataset,no terminal position in the dataset,0,0,PASS
+C4,dataset,one target row per position,4520,4520,PASS
+C5,dataset,every target distribution sums to 1,True,True,PASS
+C6,dataset,no probability mass on an illegal move,True,True,PASS
+C7,dataset,feature vector is 27 wide,27,27,PASS
+C8,dataset,argmax of every target is a minimax-optimal move,True,True,PASS
+D1,model,optimal-move accuracy over all 4520 positions,4520,4520,PASS
+D2,model,probabilities sum to 1,True,True,PASS
+D3,model,occupied cell receives probability 0,0.0,0.0,PASS
+D4,model,hard is deterministic across 50 calls,1,1,PASS
+D5,model,easy explores more than one cell,True,True,PASS
+E1,protocol,ping reports the loaded model,True,True,PASS
+E2,protocol,move returns a legal cell,True,True,PASS
+E3,protocol,unknown difficulty is rejected,False,False,PASS
+E4,protocol,already-won position is rejected,False,False,PASS
+E5,protocol,full board is rejected,False,False,PASS
+E6,protocol,malformed board raises,ValueError,ValueError,PASS
+E7,protocol,out-of-range cell value raises,ValueError,ValueError,PASS
+E8,protocol,analyze returns a score for every legal move,8,8,PASS
+F1,latency,1000 inferences complete under 1 second,True,True,PASS
+F2,latency,"mean inference time (ms), measured",< 1.0,0.0139,PASS

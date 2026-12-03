@@ -1,0 +1,94 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Speaker notes — Tic-Tac-Toe AI - Week 7</title><style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#141414;color:#F5F4EF;font-family:Arial,Helvetica,sans-serif;
+  display:flex;flex-direction:column;}
+.mono{font-family:"JetBrainsMono Nerd Font","JetBrains Mono",ui-monospace,monospace}
+header{display:flex;align-items:center;gap:20px;padding:16px 26px;border-bottom:1px solid #2f2f2f;flex:none}
+header .num{font-size:34px;font-weight:700;letter-spacing:.04em}
+header .est{font-size:12px;letter-spacing:.12em;color:#8A8A85;text-transform:uppercase}
+header .link{margin-left:auto;font-size:11px;letter-spacing:.12em;color:#8A8A85;text-transform:uppercase}
+header .link.live{color:#E6FF3D}
+header .timer{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:20px}
+header .timer.run{color:#E6FF3D}
+main{flex:1;overflow:auto;padding:26px 30px}
+h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#8A8A85;margin:0 0 14px;font-weight:400}
+.say{font-size:30px;line-height:1.46;max-width:30em}
+.meta{margin-top:24px;padding:14px 18px;border-left:4px solid #E6FF3D;background:#1d1d19;
+  font-size:18px;line-height:1.5;color:#dcdcd4;max-width:40em}
+.badge{display:inline-block;background:#E6FF3D;color:#0A0A0A;padding:3px 10px;font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-left:12px}
+.next{border-top:1px solid #2f2f2f;padding:18px 30px;flex:none;color:#9a9a93;font-size:17px;line-height:1.45}
+.next b{color:#F5F4EF}
+footer{padding:12px 30px;border-top:1px solid #2f2f2f;flex:none;font-size:11.5px;letter-spacing:.09em;
+  color:#8A8A85;text-transform:uppercase}
+footer b{color:#E6FF3D;font-weight:400}
+.warn{margin:26px 30px;padding:16px 20px;border:1.5px solid #E6FF3D;color:#E6FF3D;font-size:16px}
+</style></head><body><header><span class='num mono' id='num'>01 / 20</span><span class='est mono' id='est'></span><span class='link mono' id='link'>waiting for the deck</span><span class='timer mono' id='timer'>00:00</span></header><main><h2 id='title'></h2><div class='say' id='say'></div><div id='meta'></div></main><div class='next' id='next'></div><footer><b>← →</b> change slide &nbsp;&middot;&nbsp; <b>T</b> start / pause timer &nbsp;&middot;&nbsp; <b>R</b> reset &nbsp;&middot;&nbsp; keep this window on your own screen</footer><script>
+(function () {
+  var NOTES = [{"t": "Cover", "say": "Last week I proved my model never loses. This week I tried to break it, because the proof was about a game small enough to cheat at.", "time": "8s", "fast": true}, {"t": "The catch", "say": "There was no held-out set last week, because there was nothing to hold out \u2014 I trained on the entire game. So I could not tell whether my method works, or whether the game was simply small enough to memorise.", "time": "14s", "fast": true}, {"t": "One board becomes four", "say": "I generalised the engine to m,n,k games: any square board, any line length. Tic-tac-toe is now just the smallest case, so I can hold the method fixed and change only the size of the problem.", "time": "13s"}, {"t": "Verify the instrument first", "say": "I rewrote the search, so before trusting a single number I checked it against the oracle I wrote in week two \u2014 independently, months earlier. Alpha-beta returns the same answer as plain minimax every time, and it does it with a hundred and sixty-nine times fewer nodes.", "time": "15s"}, {"t": "The collapse", "say": "Here is the first real held-out test set this project has ever had. Agreement with the oracle falls from ninety-five percent on three-by-three to forty-two on six-by-six. I changed nothing but the size of the board.", "time": "15s", "fast": true}, {"t": "Strength falls faster", "say": "Accuracy halves, but strength collapses. On six-by-six the network loses eighty games out of eighty to a two-ply search. Accuracy was never the right acceptance test, and at this size that stops being a subtlety.", "time": "14s", "fast": true}, {"t": "The honest negative", "say": "I am reporting this because it goes against my own method. The new pipeline made my three-by-three model worse \u2014 it went from perfect to losing thirty-five games out of two hundred and forty. On a game you can enumerate, enumerating wins. So the old model stays deployed.", "time": "16s"}, {"t": "Cost", "say": "The one place the network still wins is cost. It answers in a sixteenth of a millisecond and visits zero nodes, because it does not search. In the time one depth-six search takes, the network answers thirteen hundred times.", "time": "13s", "meta": "Bars are log scale \u2014 say so if anyone asks. The real ratio is larger than it looks. If challenged on the milliseconds: re-running 6x6 on an idle machine gave identical node counts and uniformly ~6x faster times, so the ratios hold but the absolute ms do not travel."}, {"t": "The ceiling", "say": "And here is why no amount of training fixes this. The targets are the search's own move distribution, so a perfect student matches the search and can never beat it. More data moves you toward that ceiling, never through it. So I stopped trying to make a better player.", "time": "15s", "fast": true}, {"t": "Policy-guided search", "say": "Instead of the network replacing the search, it tells the search where to look. One forward pass ranks the moves, the search throws away everything outside the top four, and then actually searches what is left. Cheap judgement plus real verification.", "time": "15s", "fast": true}, {"t": "The picture", "say": "Here is the whole idea in one picture. On the left the search looks at all sixteen moves, six ply deep. On the right the network crosses out twelve of them before the search starts, so the search only walks four, and only two ply. Seventeen nodes instead of three and a half thousand \u2014 and the two players draw every game.", "time": "18s", "fast": true, "meta": "Point at the crosses. The network never proves anything here; it only says where not to look."}, {"t": "4x4 result", "say": "On four-by-four it stopped losing entirely. Zero losses in three hundred and sixty games, including a hundred and twenty draws against a search three times deeper than its own \u2014 while visiting seventeen nodes a move against that search's three and a half thousand.", "time": "16s", "fast": true}, {"t": "5x5 result", "say": "On five-by-five it does not get all the way. Losses to a two-ply search drop from ninety out of a hundred to forty-seven \u2014 a collapse turned into a contest. I am calling that a partial result, not a win.", "time": "13s"}, {"t": "6x6: the scout is guessing", "say": "So I ran it on six-by-six. It helps \u2014 the hybrid beats the bare network ninety-seven games out of a hundred \u2014 but it never catches the search. And notice the direction: on six-by-six, letting it search more of the ranking keeps helping, which is the opposite of four-by-four. The ranking is only forty-two percent right, so pruning hard to the top four throws away good moves. The hybrid is worth exactly what the policy is worth.", "time": "20s", "fast": true, "meta": "If asked why not just run plain alpha-beta d2: on 6x6 you should. The hybrid only wins when the policy is good, which is the finding."}, {"t": "It was the labels", "say": "Then I watched it walk straight past a winning move. The cause was not the network: my own labelling rescaled every position to nought-to-one before the softmax, so on six-by-six a move that ends the game held fifteen percent of the mass among thirty quiet ones. It took less than a third of its immediate wins. It learned exactly what I taught it.", "time": "18s", "fast": true}, {"t": "The ladder", "say": "So I taught it the ladder a strong human uses: win, block, fork, anti-fork. The first three are theorems, not heuristics \u2014 I checked a hundred and seventy-four forks against exact minimax and none of them was wrong. On four-by-four the bare classifier now draws a hundred and twenty games out of a hundred and twenty, with no search at all. On six-by-six it finally plays the tactics, and still loses, because a two-ply search computes those same tactics exactly.", "time": "20s", "fast": true, "meta": "Honest line if pressed: the ladder teaches the net what 2-ply already knows, so it closes the tactical gap and nothing more."}, {"t": "The fork, drawn", "say": "This is the move I taught it. It is exactly a chess fork: one piece attacking two things at once. X takes the corner, and now two separate lines are each one stone from finishing. O blocks one, X plays the other. The reason I could put it straight into the labels is that it is not a guess \u2014 with no opposing threat on the board, a double threat is a forced win.", "time": "18s", "fast": true}, {"t": "Where we got stuck", "say": "Four times I got stuck, and four times the thing in my way was my own assumption rather than the model. I thought the network was too small; it was my labels. I thought the fix was to let it prune the search; imitation is capped by its teacher. I thought six-by-six needed more labelling; it needed the eight symmetries I already had for free. And I thought it needed to train harder; it needed to train on the opponent it actually faces.", "time": "22s", "fast": true}, {"t": "Not verified", "say": "What I have not shown. Nothing this week is exhaustive \u2014 it is all samples. The six-by-six model is under-trained because labelling is expensive, so its score is partly about my compute budget. And above three-by-three my oracle is itself only a depth-limited search, so I say oracle agreement, not optimal.", "time": "17s"}, {"t": "Completed / Evidence / Next", "say": "Completed: the engine is generalised, the new search is verified against week two, and I found where the method breaks. Evidence: agreement falls from ninety-five to forty-two percent, and policy-guided search draws a depth-six search a hundred and twenty out of a hundred and twenty. Next: I already tested using the policy purely to order the search \u2014 it is sound, it cuts nodes by forty-seven percent, and a net twenty-two times smaller buys a full extra ply. It still does not win. A whole extra ply bought nothing, so the bottleneck is my leaf evaluation, not the policy, and that is what I replace next week.", "time": "22s", "fast": true, "meta": "If asked why not a bigger policy: measured \u2014 4,676 params order as well as 102,948 (41.33% vs 41.56%). Scaling the policy is the wrong lever."}], last = -1, lastSeen = 0, t0 = null, paused = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (v) { return String(v).padStart(2, "0"); };
+
+  function render(i, n) {
+    var nt = NOTES[i] || {};
+    $("num").textContent = pad(i + 1) + " / " + pad(n || NOTES.length);
+    $("est").innerHTML = (nt.time ? nt.time + " planned" : "") +
+      (nt.fast ? "<span class='badge'>60s path</span>" : "");
+    $("title").textContent = nt.t || "";
+    $("say").textContent = nt.say || "";
+    $("meta").innerHTML = nt.meta ? "<div class='meta'>" + nt.meta + "</div>" : "";
+    var nx = NOTES[i + 1];
+    $("next").innerHTML = nx
+      ? "<b>Next &mdash; " + nx.t + ".</b> " + nx.say
+      : "<b>End of deck.</b> Stop talking and take questions.";
+  }
+
+  function poll() {
+    var raw = null;
+    try { raw = localStorage.getItem("ttt-w7" + "-state"); } catch (e) {}
+    if (!raw) return;
+    var st;
+    try { st = JSON.parse(raw); } catch (e) { return; }
+    var live = Date.now() - st.at < 2500;
+    $("link").textContent = live ? "following the deck" : "deck not open";
+    $("link").className = "link" + (live ? " live" : "");
+    if (st.i !== last) {
+      last = st.i;
+      render(st.i, st.n);
+      if (t0 === null && st.i > 0) t0 = Date.now();
+    }
+  }
+  render(0, NOTES.length);
+  setInterval(poll, 180);
+  poll();
+
+  function send(c, i) {
+    try {
+      localStorage.setItem("ttt-w7" + "-cmd", JSON.stringify({ c: c, i: i, id: Math.random() }));
+    } catch (e) {}
+  }
+
+  addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === " " || k === "PageDown") { send("next"); e.preventDefault(); }
+    else if (k === "ArrowLeft" || k === "PageUp") { send("prev"); e.preventDefault(); }
+    else if (k === "Home") send("goto", 0);
+    else if (k >= "1" && k <= "9") send("goto", parseInt(k, 10) - 1);
+    else if (k === "t" || k === "T") {
+      if (t0 === null) t0 = Date.now();
+      else if (paused) { t0 += Date.now() - paused; paused = 0; }
+      else paused = Date.now();
+    }
+    else if (k === "r" || k === "R") { t0 = null; paused = 0; }
+  });
+
+  setInterval(function () {
+    var ms = t0 === null ? 0 : (paused || Date.now()) - t0;
+    var s = Math.floor(ms / 1000);
+    var e = $("timer");
+    e.textContent = pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+    e.className = "timer" + (t0 !== null && !paused ? " run" : "");
+  }, 250);
+})();
+</script></body></html>

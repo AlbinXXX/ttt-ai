@@ -1,0 +1,63 @@
+{
+  "board": "3x3_k3",
+  "classifier_ms": 0.012050975452769886,
+  "games": 60,
+  "rows": {
+    "1x": {
+      "old": {
+        "win": 56,
+        "draw": 4,
+        "loss": 0
+      },
+      "new": {
+        "win": 53,
+        "draw": 7,
+        "loss": 0
+      },
+      "mean_depth": 0.93,
+      "budget_ms": 0.0121
+    },
+    "10x": {
+      "old": {
+        "win": 36,
+        "draw": 14,
+        "loss": 10
+      },
+      "new": {
+        "win": 23,
+        "draw": 23,
+        "loss": 14
+      },
+      "mean_depth": 5.25,
+      "budget_ms": 0.1205
+    },
+    "100x": {
+      "old": {
+        "win": 19,
+        "draw": 24,
+        "loss": 17
+      },
+      "new": {
+        "win": 24,
+        "draw": 19,
+        "loss": 17
+      },
+      "mean_depth": 8.8,
+      "budget_ms": 1.2051
+    },
+    "1000x": {
+      "old": {
+        "win": 19,
+        "draw": 20,
+        "loss": 21
+      },
+      "new": {
+        "win": 19,
+        "draw": 20,
+        "loss": 21
+      },
+      "mean_depth": 9.0,
+      "budget_ms": 12.051
+    }
+  }
+}

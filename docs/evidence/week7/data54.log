@@ -1,0 +1,9 @@
+sampling 10000 positions on 5x5_k4 ...
+  10000 distinct positions
+  labelled   2000 / 10000  (393s)
+  labelled   4000 / 10000  (781s)
+  labelled   6000 / 10000  (1349s)
+  labelled   8000 / 10000  (1741s)
+  labelled  10000 / 10000  (2078s)
+  labelling took 2078s
+wrote /Volumes/SSD/ttt-ai/data_5x5_k4.npz  (8500 train, 1500 held out)

@@ -1,0 +1,83 @@
+{
+  "board": "5x5_k4",
+  "meta": {
+    "sizes": [
+      75,
+      256,
+      256,
+      25
+    ],
+    "heldout_top1": 0.4746666666666667,
+    "params": 91673,
+    "train_rows": 8500,
+    "test_rows": 1500,
+    "depth": 4,
+    "trained_s": 58.3
+  },
+  "cost_rows": [
+    [
+      "classifier",
+      0.06956524319118923,
+      0.0
+    ],
+    [
+      "alpha-beta d2",
+      3.3999999364217124,
+      80.6
+    ],
+    [
+      "alpha-beta d4",
+      88.57992225223117,
+      2292.4555555555557
+    ],
+    [
+      "minimax (exact, <=8 empty)",
+      336.0605001449585,
+      11708.6
+    ],
+    [
+      "alpha-beta (exact, same positions)",
+      10.84439754486084,
+      330.2
+    ]
+  ],
+  "games": 120,
+  "results": {
+    "vs_ab_d1": {
+      "win": 40,
+      "draw": 55,
+      "loss": 25
+    },
+    "vs_ab_d2": {
+      "win": 1,
+      "draw": 11,
+      "loss": 108
+    },
+    "vs_ab_d4": {
+      "win": 8,
+      "draw": 16,
+      "loss": 96
+    },
+    "vs_random": {
+      "win": 115,
+      "draw": 2,
+      "loss": 3
+    },
+    "vs_ab_same_time": {
+      "win": 60,
+      "draw": 0,
+      "loss": 0
+    },
+    "vs_ab_10x_time": {
+      "win": 60,
+      "draw": 0,
+      "loss": 0
+    },
+    "vs_ab_100x_time": {
+      "win": 59,
+      "draw": 0,
+      "loss": 1
+    }
+  },
+  "classifier_ms": 0.06956524319118923
+}

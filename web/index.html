@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-Tac-Toe Classifier</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- One slim bar: who is playing, on what, and what the model is.
+     Everything else that used to live up here is either on the scoreboard
+     or in the rail, so the board never has to be scrolled to. -->
+<header class="top">
+  <h1>Tic-Tac-Toe AI <span>neural move classifier</span></h1>
+  <div class="facts">
+    <span><i class="dot" id="dot"></i><strong id="hostname">connecting…</strong></span>
+    <span><em>net</em><strong id="m-arch">–</strong></span>
+    <span><em>params</em><strong id="m-params">–</strong></span>
+    <span><em>held out</em><strong id="m-acc">–</strong></span>
+    <span><em>last move</em><strong id="m-rtt">–</strong></span>
+    <span class="only-wide"><em>trained on</em><strong id="m-pos">–</strong></span>
+  </div>
+</header>
+
+<main>
+  <!-- ---------------------------------------------------- left rail -->
+  <aside class="rail">
+    <h2>Board</h2>
+    <div class="sides" id="sizes"></div>
+
+    <h2>Opponent for the battle</h2>
+    <div class="sides col" id="algos">
+      <button data-a="random" data-d=""><b>Random</b><span>no search</span></button>
+      <button data-a="alphabeta" data-d="2" class="on"><b>Alpha-beta d2</b><span>sees two plies</span></button>
+      <button data-a="alphabeta" data-d=""><b>Alpha-beta, no limit</b><span>pruned, 1.2 s ceiling</span></button>
+      <button data-a="minimax" data-d=""><b>Plain minimax</b><span>no pruning, 3×3 only</span></button>
+    </div>
+    <div class="btnrow">
+      <button class="primary" id="battle1">Battle 1</button>
+      <button id="battle10">Battle 10</button>
+      <button id="battlestop">Stop</button>
+    </div>
+    <button class="wide primary" id="battleall">Every algorithm &rarr; table</button>
+
+    <h2>Play it yourself</h2>
+    <div class="sides" id="sides">
+      <button data-s="1" class="on">X <span>first</span></button>
+      <button data-s="2">O <span>second</span></button>
+    </div>
+    <div class="sides" id="diffs">
+      <button data-d="easy"><b>Easy</b></button>
+      <button data-d="medium"><b>Medium</b></button>
+      <button data-d="hard" class="on"><b>Hard</b></button>
+    </div>
+    <p class="hint" id="hard-note">proven unbeatable — play for a draw</p>
+    <div class="btnrow">
+      <button class="primary" id="newgame">New game</button>
+      <button id="analyse">Analyse</button>
+    </div>
+    <label class="toggle"><input type="checkbox" id="reveal" checked>
+      <span>probability map</span></label>
+  </aside>
+
+  <!-- ------------------------------------------------------- stage -->
+  <section class="stage">
+    <!-- The scoreboard is the screen split down the middle: our side on the
+         left, whatever it is playing on the right, the same four numbers each
+         so the comparison is read across, not hunted for. -->
+    <div class="vsbar" id="humanbar">
+      <div class="side l">
+        <span class="who" id="p-you"><i class="chip x">X</i><b>You</b></span>
+        <strong class="num" id="s-win">0</strong>
+        <span class="meta">games won</span>
+      </div>
+      <div class="mid"><strong id="s-draw">0</strong><span>drawn</span></div>
+      <div class="side r">
+        <span class="who" id="p-ai"><i class="chip o">O</i><b>Model</b></span>
+        <strong class="num" id="s-loss">0</strong>
+        <span class="meta">games won</span>
+      </div>
+    </div>
+
+    <div class="vsbar" id="versus" hidden>
+      <div class="side l">
+        <span class="who" id="vs-us">Classifier</span>
+        <strong class="num" id="vs-w">0</strong>
+        <span class="meta"><b id="vs-nn">0</b> nodes · <b id="vs-np">—</b>/move</span>
+        <span class="meta dim"><b id="vs-nt">0 ms</b> total</span>
+      </div>
+      <div class="mid"><strong id="vs-d">0</strong><span>drawn</span>
+        <span class="fx" id="vs-fx">—</span>
+        <span class="hidden-cell" id="vs-d2"></span>
+      </div>
+      <div class="side r">
+        <span class="who" id="vs-algo">Alpha-beta</span>
+        <strong class="num" id="vs-l">0</strong>
+        <span class="meta"><b id="vs-an">0</b> nodes · <b id="vs-ap">—</b>/move</span>
+        <span class="meta dim"><b id="vs-at">0 ms</b> total</span>
+      </div>
+    </div>
+
+    <div class="status" id="status">Your move.</div>
+    <div class="board" id="board"></div>
+
+    <div class="legend">
+      <span><i class="sw opt"></i>optimal</span>
+      <span><i class="sw blunder"></i>blunder</span>
+      <span class="grow"></span>
+      <span id="turnlabel">you are X</span>
+      <span class="kbd-hint">keys 1–9 · N new · A analyse</span>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------- right rail -->
+  <aside class="rail science log">
+    <div id="gauntlet" hidden>
+      <h2>Who is winning</h2>
+      <p class="hint" id="g-note">Classifier against each opponent in turn.</p>
+      <div id="g-table"></div>
+    </div>
+
+    <h2>What is happening</h2>
+    <p class="hint">The move is a single forward pass on the Mac mini. No
+      search runs while the classifier plays.</p>
+    <ol id="movelog"></ol>
+
+    <div id="analysis" class="analysis" hidden>
+      <h2>Position analysis</h2>
+      <p class="hint">Exact minimax score per cell, beside what the classifier
+        believes at each temperature.</p>
+      <table id="atable"></table>
+    </div>
+
+    <p class="hint foot">hosted on <code id="f-target">–</code> · minimax
+      labelled the training data only</p>
+    <p class="hint" id="s-extra">—</p>
+  </aside>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

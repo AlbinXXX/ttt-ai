@@ -1,0 +1,35 @@
+training 6x6_k4: 108-256-256-36, 102948 params, 2550 train rows
+  epoch    1  train 0.1973  held-out 0.2000
+  epoch   50  train 0.8243  held-out 0.4644
+  epoch  100  train 0.9102  held-out 0.4444
+  epoch  150  train 0.9341  held-out 0.4378
+  epoch  200  train 0.9373  held-out 0.4289
+  epoch  250  train 0.9522  held-out 0.4311
+  epoch  300  train 0.9427  held-out 0.4311
+  epoch  350  train 0.9580  held-out 0.4267
+  epoch  400  train 0.9455  held-out 0.4200
+  epoch  450  train 0.9604  held-out 0.4044
+  epoch  500  train 0.9380  held-out 0.4156
+done in 22s -- held-out top-1 agreement 0.4156
+
+6x6_k4 -- classifier 108-256-256-36, held-out top-1 0.416, oracle = alpha-beta depth 3
+
+COST OF ONE MOVE (mean over 90 held-out positions)
+  classifier (forward pass)             0.1216 ms              0 nodes
+  alpha-beta depth 2                   14.0762 ms            170 nodes
+  alpha-beta depth 4                  698.2867 ms           8946 nodes
+  plain minimax: no position with <=8 empty cells to time
+
+GAMES, 80 per matchup, sides alternating (win / draw / loss for the classifier)
+  vs alpha-beta depth 1            53.8 / 6.2 / 40.0
+  vs alpha-beta depth 2            0.0 / 0.0 / 100.0
+  vs alpha-beta depth 4            2.5 / 0.0 / 97.5
+  vs random                        82.5 / 0.0 / 17.5
+
+SAME TIME BUDGET PER MOVE (0.1216 ms, what the classifier costs)  -- 60 games each
+  vs alpha-beta, same  the time    61.7 / 0.0 / 38.3
+  vs alpha-beta, 10x   the time    61.7 / 0.0 / 38.3
+  vs alpha-beta, 100x  the time    60.0 / 0.0 / 40.0
+
+wrote /Volumes/SSD/ttt-ai/bigresults_6x6_k4.json
+ALL-DONE-66

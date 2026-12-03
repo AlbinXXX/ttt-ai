@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Tic-Tac-Toe AI</title><style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; color: #202124; }
+.slide {
+  position: relative; width: 1280px; height: 720px; padding: 64px 86px 70px;
+  page-break-after: always; break-after: page; overflow: hidden; background: #fff;
+}
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.eyebrow {
+  position: absolute; top: 40px; left: 86px; font-size: 13px; letter-spacing: .14em;
+  color: #7a8290; font-weight: 400;
+}
+.pageno {
+  position: absolute; top: 40px; right: 86px; font-size: 13px; letter-spacing: .07em;
+  color: #9aa1ab; font-variant-numeric: tabular-nums;
+}
+.rule { position: absolute; top: 66px; left: 86px; right: 86px; height: 1px; background: #e8eaed; }
+
+h1 { margin: 34px 0 0; font-size: 36px; line-height: 1.18; font-weight: 700; letter-spacing: -.012em; }
+.lead { margin: 20px 0 0; font-size: 19px; line-height: 1.45; color: #3c4043; max-width: 980px; }
+.note {
+  position: absolute; left: 86px; right: 86px; bottom: 44px;
+  font-size: 15px; color: #5f6368; line-height: 1.4;
+}
+.accent { color: #1a73e8; font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+th {
+  text-align: left; font-size: 14px; font-weight: 700; color: #5f6368; padding: 0 18px 10px 0;
+  border-bottom: 1px solid #dadce0; letter-spacing: .01em;
+}
+td { padding: 14px 18px 14px 0; border-bottom: 1px solid #ecedef; vertical-align: top;
+     font-size: 16.5px; line-height: 1.42; }
+tr:last-child td { border-bottom: 0; }
+td.k { width: 262px; font-weight: 700; color: #202124; }
+td.num { font-variant-numeric: tabular-nums; }
+.t3 td.k { width: 230px; }
+table.compact td { padding: 10px 16px 10px 0; font-size: 15.5px; }
+table.compact th { font-size: 13px; }
+table.tight td { padding: 8px 14px 8px 0; font-size: 14.5px; }
+table.tight th { font-size: 12.5px; }
+
+/* ---------------------------------------------------------- title slide */
+.title-slide { display: flex; flex-direction: column; justify-content: center; }
+.title-slide h1 { font-size: 60px; margin: 0; letter-spacing: -.02em; }
+.title-slide .sub { margin-top: 14px; font-size: 25px; color: #3c4043; font-weight: 400; }
+.title-slide .lead { margin-top: 38px; font-size: 20px; color: #5f6368; }
+.title-slide .byline {
+  position: absolute; left: 86px; bottom: 56px; font-size: 15px; color: #5f6368;
+}
+.title-slide .hair { width: 72px; height: 4px; background: #1a73e8; margin: 34px 0 0; }
+
+figure { margin: 20px 0 0; text-align: center; }
+figure img { max-width: 100%; max-height: 452px; border: 1px solid #dadce0; border-radius: 6px; }
+figcaption { margin-top: 12px; font-size: 14px; color: #5f6368; }
+.two-up { display: flex; gap: 22px; margin-top: 24px; }
+.two-up figure { flex: 1; margin: 0; }
+.two-up img { max-height: 372px; }
+
+.kpi { display: flex; gap: 18px; margin-top: 30px; }
+.kpi div {
+  flex: 1; border: 1px solid #dadce0; border-radius: 8px; padding: 18px 20px; background: #f8f9fa;
+}
+.kpi strong { display: block; font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi span { display: block; margin-top: 6px; font-size: 14px; color: #5f6368; line-height: 1.35; }
+</style></head><body><section class="slide title-slide"><div class="eyebrow">WEEK FIVE</div><h1>Tic-Tac-Toe AI</h1><div class="sub">Week 5 &middot; Experiment and model comparison</div><div class="hair"></div><div class="lead">How much model is needed, and what the model is actually worth</div><div class="byline">Individual project &middot; ECS-609 &middot; Tetovo group</div></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">02 / 11</div><div class="rule"></div><h1>Experimental question and hypothesis</h1><table class=""><tr><td class="k">Question</td><td>Can a feed-forward classifier with no search reproduce optimal play, how much capacity does that require, and does it add measurable value over the minimax baseline?</td></tr><tr><td class="k">Hypothesis A</td><td>A small network will be enough, because the mapping from board to best move is simple.</td></tr><tr><td class="k">Hypothesis B</td><td>High optimal-move accuracy will imply strong play.</td></tr><tr><td class="k">Why it is worth testing</td><td>Both are the assumptions a reader would make by default, and the experiment can falsify them exactly.</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">03 / 11</div><div class="rule"></div><h1>Controlled setup</h1><table class="compact"><tr><th>Held constant</th><th>Value</th></tr><tr><td>Dataset</td><td>The same 4,520 labelled positions for every model</td></tr><tr><td>Targets</td><td>The same minimax-derived distributions</td></tr><tr><td>Training</td><td>Same optimiser, learning rate, epochs and seed</td></tr><tr><td>Test conditions</td><td>Same opponents, same number of games, same seeds</td></tr><tr><td>Varied</td><td>Only the hidden layers of the network</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">04 / 11</div><div class="rule"></div><h1>Capacity comparison</h1><table class="t3"><tr><th>Model</th><th>Parameters</th><th>Optimal-move accuracy</th><th>Losing lines</th><th>Against perfect play</th></tr><tr><td>Linear, no hidden layer</td><td>252</td><td>64.6%</td><td>484</td><td>0 / 0 / 100</td></tr><tr><td>MLP with 16 hidden units</td><td>601</td><td>96.0%</td><td>35</td><td>0 / 70.7 / 29.3</td></tr><tr><td>MLP 128-128 (deployed)</td><td>21,257</td><td>100.0%</td><td>0</td><td>0 / 100 / 0</td></tr><tr><td>Minimax baseline</td><td>none</td><td>100% by definition</td><td>0</td><td>0 / 100 / 0</td></tr><tr><td>Random baseline</td><td>none</td><td>12.5%</td><td>many</td><td>0 / 14.2 / 85.8</td></tr></table><div class="note">Losing lines counts every distinct game a perfect opponent could force against that model, walking all possibilities as X and as O.</div></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">05 / 11</div><div class="rule"></div><h1>The finding that matters</h1><div class="lead">96% optimal-move accuracy still loses 29.3% of its games.</div><table class=""><tr><td class="k">What happened</td><td>The 16-unit network is wrong on roughly one position in twenty-five. In a game of five moves those errors compound, and 35 distinct losing lines exist against it.</td></tr><tr><td class="k">Why hypothesis B is false</td><td>Accuracy averages over positions. A game is a chain, so a single error in a critical position is not averaged away, it ends the game.</td></tr><tr><td class="k">What I changed</td><td>I stopped treating accuracy as the acceptance criterion and made the exhaustive losing-line count the decisive KPI. Only the 128-128 model passes it.</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">06 / 11</div><div class="rule"></div><h1>Classifier against the baseline</h1><table class="t3 compact"><tr><th>Measure</th><th>Classifier</th><th>Minimax baseline</th><th>Verdict</th></tr><tr><td>Losing lines</td><td>0</td><td>0</td><td>Equal</td></tr><tr><td>Against perfect play</td><td>100% draw</td><td>100% draw</td><td>Equal</td></tr><tr><td>Against a random player</td><td>86.2% wins</td><td>91.0% wins</td><td>Baseline is better</td></tr><tr><td>Time per move, warm</td><td>0.0099 ms</td><td>0.0030 ms</td><td>Baseline is faster</td></tr><tr><td>Time per move, cold solve</td><td>0.0099 ms</td><td>9.76 ms</td><td>Classifier is faster</td></tr><tr><td>Graded difficulty</td><td>One temperature knob</td><td>Requires a second mechanism</td><td>Classifier only</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">07 / 11</div><div class="rule"></div><h1>Temperature sweep</h1><div class="lead">One trained model, nine settings of a single parameter.</div><table class="t3 tight"><tr><th>Temperature</th><th>Blunder rate</th><th>Games lost to a random player</th></tr><tr><td>0.00 (argmax)</td><td>0.0%</td><td>0.0%</td></tr><tr><td>0.25</td><td>1.1%</td><td>0.3%</td></tr><tr><td>0.50</td><td>6.7%</td><td>2.7%</td></tr><tr><td>0.75 (medium)</td><td>12.9%</td><td>7.3%</td></tr><tr><td>1.00</td><td>19.2%</td><td>11.7%</td></tr><tr><td>2.00</td><td>32.7%</td><td>23.0%</td></tr><tr><td>4.00</td><td>42.0%</td><td>35.8%</td></tr><tr><td>6.00 (easy)</td><td>45.5%</td><td>36.2%</td></tr><tr><td>10.00</td><td>47.5%</td><td>38.5%</td></tr></table><div class="note">Difficulty is continuous and monotonic, and it saturates near 47% because even a flat distribution still cannot propose an illegal move. The three shipped levels are chosen points on this curve.</div></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">08 / 11</div><div class="rule"></div><h1>Does the AI component add measurable value?</h1><table class=""><tr><td class="k">Honest answer for strength</td><td>No. For a solved game this size, minimax equals the classifier in strength and beats it slightly in speed and in exploitation of weak opponents. I will not claim an improvement that the measurements do not show.</td></tr><tr><td class="k">Where the value is real</td><td>One model produces a calibrated distribution over moves. From it I get three verified difficulty levels, a confidence number per move and a self-reported blunder flag, with one mechanism rather than three.</td></tr><tr><td class="k">What the experiment taught me</td><td>That the right acceptance test for a game policy is exhaustive verification, and that a plausible-sounding accuracy figure can hide a model that loses.</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">09 / 11</div><div class="rule"></div><h1>Failure cases and experimental limits</h1><table class="t3 compact"><tr><th>Case</th><th>What happens</th><th>Status</th></tr><tr><td>Linear model</td><td>Loses to perfect play in every game</td><td>Expected; kept as evidence of the capacity floor</td></tr><tr><td>16-unit model</td><td>Draws most games but has 35 losing lines</td><td>Rejected by the acceptance criterion</td></tr><tr><td>Easy level</td><td>Loses to a random player 37% of the time</td><td>Intended behaviour, not a defect</td></tr><tr><td>Conclusions beyond tic-tac-toe</td><td>Not supported</td><td>The experiment varies one factor in one solved game</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">10 / 11</div><div class="rule"></div><h1>Week 5 deliverables and evidence</h1><table class="t3"><tr><th>Artifact</th><th>Content</th><th>Status</th></tr><tr><td>experiment.py</td><td>Trains all three models and runs every comparison</td><td>Working</td></tr><tr><td>experiment_results.json</td><td>Raw output behind every table here</td><td>Recorded</td></tr><tr><td>Comparison tables</td><td>Capacity, baseline and temperature sweep</td><td>On these slides</td></tr></table></section><section class="slide"><div class="eyebrow">WEEK FIVE</div><div class="pageno">11 / 11</div><div class="rule"></div><h1>My report to the class</h1><table class=""><tr><td class="k">COMPLETED</td><td>The experiment ran and falsified one of my two hypotheses. Capacity matters more than I expected, and accuracy is the wrong acceptance test.</td></tr><tr><td class="k">EVIDENCE</td><td>experiment.py, the raw results file and the three tables above, all reproducible from a clean checkout.</td></tr><tr><td class="k">NEXT STEP</td><td>By week 6 I will verify the final system exhaustively, retest after the defects I found, and prepare the demonstration and defense.</td></tr></table></section></body></html>

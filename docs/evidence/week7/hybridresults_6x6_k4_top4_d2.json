@@ -1,0 +1,64 @@
+{
+  "board": "6x6_k4",
+  "top_k": 4,
+  "search_depth": 2,
+  "depths": [
+    2,
+    4
+  ],
+  "cost_boards": 90,
+  "cost_rows": [
+    [
+      "classifier alone",
+      0.01751052008734809,
+      0.0
+    ],
+    [
+      "policy + search",
+      0.836634635925293,
+      52.955555555555556
+    ],
+    [
+      "plain alpha-beta d2",
+      2.3517211278279624,
+      169.76666666666668
+    ],
+    [
+      "plain alpha-beta d4",
+      127.28371090359158,
+      8945.611111111111
+    ]
+  ],
+  "results": {
+    "net_vs_ab_d2": {
+      "win": 0,
+      "draw": 0,
+      "loss": 80,
+      "games": 80
+    },
+    "hyb_vs_ab_d2": {
+      "win": 6,
+      "draw": 0,
+      "loss": 74,
+      "games": 80
+    },
+    "net_vs_ab_d4": {
+      "win": 2,
+      "draw": 0,
+      "loss": 22,
+      "games": 24
+    },
+    "hyb_vs_ab_d4": {
+      "win": 3,
+      "draw": 0,
+      "loss": 21,
+      "games": 24
+    },
+    "hyb_vs_net": {
+      "win": 63,
+      "draw": 0,
+      "loss": 17,
+      "games": 80
+    }
+  }
+}
