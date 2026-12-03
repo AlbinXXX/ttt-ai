@@ -15,7 +15,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deck import to_pdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "slides")
+
+# Deliverables live under docs/; this file is a tool that writes them.
+DOCS = os.path.join(HERE, os.pardir, "docs")
+DOCS_SLIDES = os.path.join(DOCS, "slides")
+DOCS_REPORTS = os.path.join(DOCS, "reports")
+OUT = DOCS_SLIDES
 AUTHOR = "Albin Rushiti"
 BYLINE = "Individual project - ECS-609 - Tetovo group"
 

@@ -16,7 +16,12 @@ import pitch_deck as P
 from pitch_deck import esc, pill, race_row, to_pdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "slides")
+
+# Deliverables live under docs/; this file is a tool that writes them.
+DOCS = os.path.join(HERE, os.pardir, "docs")
+DOCS_SLIDES = os.path.join(DOCS, "slides")
+DOCS_REPORTS = os.path.join(DOCS, "reports")
+OUT = DOCS_SLIDES
 DECK = "AlbinRushiti_Week7_Deck"
 NOTES = "AlbinRushiti_Week7_SpeakerNotes"
 

@@ -13,25 +13,84 @@ the policy.
 
 ```
   laptop                                   Mac mini (your-host)
-  web.py / play.py  ──ssh -T──▶  python3 -u ~/ttt-ai/serve.py
+  client/web.py  ──ssh -T──▶  python3 -u ~/ttt-ai/serve.py
                     ◀─ one JSON line per move ─   model.npz (21,257 params)
 ```
 
-## Run it
 
-```sh
-./web.py                   # browser UI at http://127.0.0.1:8787
-./play.py                  # terminal game, same model
-./play.py --ping           # what the host has loaded
-./play.py --evaluate       # strength suite + exhaustive proof, on the host
-./play.py --train          # retrain on the host (~14 s)
+## Repository layout
+
+```
+src/        the engine and the models -- this is what runs on the host
+  ttt.py          3x3 rules and the exact minimax oracle
+  mnk.py          generic m,n,k engine: minimax, alpha-beta, tactics, encodings
+  train.py        3x3 supervised training
+  bigboard.py     larger boards: sample, label, repair, augment, train, evaluate
+  zero.py         self-play: policy+value network with PUCT MCTS, no teacher
+  serve.py        model host -- one JSON line in, one move out
+  evaluate.py     strength suite and the exhaustive proof
+  experiment.py   capacity sweep
+
+client/     what you actually play
+  play.py         terminal client
+  web.py          local web client (http://127.0.0.1:8787)
+  web/            the browser UI
+
+tests/      run these to check the claims
+  tests.py        3x3 behaviour suite
+  test_search.py  alpha-beta vs plain minimax, and vs the independent oracle
+  wincheck.py     tactical audit: wins, blocks, forks taken
+
+scripts/    batch runs executed on the host
+tools/      generators for the slides and the weekly progress forms
+docs/       course deliverables
+  slides/     presentations
+  reports/    weekly progress forms
+  evidence/   the raw measurement output the slides cite
+  figures/    screenshots used in the decks
 ```
 
-In the browser: click a cell or press `1`–`9`, `N` for a new game, `A` to analyse
-the position. A position can be shared or reproduced with
+## Running it against your own host
+
+The machine details are not in the repository. Copy the example launcher and
+fill in your own:
+
+```sh
+cp run-local.sh.example run-local.sh   # run-local.sh is gitignored
+./run-local.sh                          # browser UI at http://127.0.0.1:8787
+```
+
+Or set them yourself:
+
+```sh
+export TTT_SSH_TARGET="user@your-host"
+export TTT_REMOTE_DIR="~/ttt-ai"
+python3 client/web.py
+```
+
+Copy `src/*.py` to `$TTT_REMOTE_DIR` on the host; that directory is flat and
+self-contained.
+
+## Playing
+
+```sh
+./run-local.sh              # browser UI
+python3 client/play.py      # terminal game, same model
+python3 client/play.py --ping      # what the host has loaded
+python3 client/play.py --evaluate  # strength suite + exhaustive proof
+```
+
+In the browser: click a cell or press `1`-`9`, `N` for a new game, `A` to
+analyse. A position can be reproduced with
 `?board=100020000&difficulty=hard&analyse=1`.
 
-In the terminal: `1`–`9` to move, `a` to analyse, `q` to quit.
+## Tests
+
+```sh
+python3 tests/test_search.py   # the search baselines agree
+python3 tests/tests.py         # 3x3 behaviour
+python3 tests/wincheck.py      # tactical audit
+```
 
 ## The model
 
@@ -82,36 +141,6 @@ opponent (86.2% vs 91.0%). What it adds is one calibrated distribution that
 yields three verified difficulty levels and a per-move confidence from a single
 mechanism.
 
-## Tests
-
-`python3 server/tests.py` — 34 cases across rules, oracle, dataset, model,
-protocol and latency, with expected values fixed before training. All pass; the
-log is written to CSV.
-
-## Layout
-
-| | |
-|---|---|
-| `play.py` | terminal client and the SSH transport both clients share |
-| `web.py` | local server: serves the page, proxies each move to the host |
-| `web/` | browser UI (`index.html`, `style.css`, `app.js`) |
-| `server/ttt.py` | rules, minimax oracle, encoding, dataset generation |
-| `server/train.py` | numpy training loop → `model.npz` |
-| `server/serve.py` | JSON-line model host (`ping`, `move`, `analyze`) |
-| `server/evaluate.py` | strength suite + exhaustive unbeatability check |
-| `server/experiment.py` | capacity ablation, baseline comparison, temperature sweep |
-| `server/tests.py` | test suite → `test_log.csv` |
-| `docs/` | coursework: slides, weekly forms, evidence, screenshots |
-
-`server/` is the source of truth and is copied to `~/ttt-ai` on the
-host (never the internal disk — it has ~1.3 GB free):
-
-```sh
-scp -o server/*.py user@your-host:~/ttt-ai/
-```
-
-Override the host with `TTT_SSH_TARGET`, `TTT_SSH_OPTS`, `TTT_REMOTE_DIR`.
-
 ## Coursework deliverables
 
 | | |
@@ -119,26 +148,27 @@ Override the host with `TTT_SSH_TARGET`, `TTT_SSH_OPTS`, `TTT_REMOTE_DIR`.
 | `docs/slides/AlbinRushiti_TicTacToeAI_Presentation.html` | the talk: animated, click-through, self-contained |
 | `docs/slides/AlbinRushiti_TicTacToeAI_Notes.html` | speaker notes window; follows the deck, keep it on your own screen |
 | `docs/slides/AlbinRushiti_TicTacToeAI_Deck.pdf` | the same talk as a PDF, for submission |
-| `docs/slides/AlbinRushiti_Week{1..6}_Presentation.pdf` | the six weekly decks, 16:9 |
-| `docs/reports/AlbinRushiti_Week{1..6}_Report.pdf` | the six weekly progress forms |
+| `docs/slides/AlbinRushiti_Week{1..7}_Presentation.pdf` | the weekly decks, 16:9 |
+| `docs/reports/AlbinRushiti_Week{1..7}_Report.pdf` | the weekly progress forms |
 | `docs/evidence/test_log.csv` | 34 test cases, expected vs actual |
 | `docs/evidence/experiment_results.json` | raw numbers behind every table |
-| `docs/shots/` | interface screenshots used in the decks |
+| `docs/slides/AlbinRushiti_Week7_Talk_Presentation.html` | week 7 talk: animated, self-contained |
+| `docs/evidence/week7/` | every measurement the week 7 deck cites |
+| `docs/figures/` | interface screenshots used in the decks |
 
-Regenerate with `python3 docs/weekly_decks.py`, `python3 docs/weekly_forms.py`,
-`python3 docs/pitch_deck.py` (talk + notes as PDF) and `python3 docs/present.py`
-(the HTML presentation and its notes window).
+Regenerate with `python3 tools/weekly_decks.py`, `python3 tools/weekly_forms.py`,
+`python3 tools/week7_pitch.py` (the week 7 talk) and
+`python3 tools/present.py week7_pitch` (its animated HTML and notes window).
+All of them write into `docs/`.
 
 The two HTML files talk to each other through the browser's shared storage for
 `file://` pages, so the notes window follows the deck with no server and no
 pop-up permission. Open the deck on the projector and the notes on your own
 screen; arrow keys work from either window.
-Set `REPO` at the top of `weekly_forms.py` once the repository is shared, then
-re-run to stamp the link into all six forms.
 
 ## Data card
 
-Fully synthetic. Every position is generated by `server/ttt.py` from the rules of
+Fully synthetic. Every position is generated by `src/ttt.py` from the rules of
 the game; nothing is collected, and no personal, institutional or third-party
 data is involved anywhere in the project. The dataset is deterministic and is
 regenerated on each run rather than stored.
