@@ -11,7 +11,12 @@ import subprocess
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "slides")
+
+# Deliverables live under docs/; this file is a tool that writes them.
+DOCS = os.path.join(HERE, os.pardir, "docs")
+DOCS_SLIDES = os.path.join(DOCS, "slides")
+DOCS_REPORTS = os.path.join(DOCS, "reports")
+OUT = DOCS_SLIDES
 DECK = "AlbinRushiti_TicTacToeAI_Deck"
 NOTES = "AlbinRushiti_TicTacToeAI_SpeakerNotes"
 
@@ -714,7 +719,7 @@ slide("""
 # ---------------------------------------------------------------- 12 demo
 slide("""
 <div class="card bare" style="grid-column:1/span 8; grid-row:1/span 8;">
-  <img class="shot" src="../shots/02_hard_probs.png">
+  <img class="shot" src="../figures/02_hard_probs.png">
 </div>
 <div class="card lemon c" style="grid-column:9/span 4; grid-row:1/span 3;">
   <div class="label sm" style="opacity:.75">Live now</div>

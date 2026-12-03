@@ -22,7 +22,7 @@ TITLE = getattr(D, "PRESENT_TITLE", "Tic-Tac-Toe AI")
 # Each deck gets its own localStorage channel, so two decks open at once do
 # not drive each other's notes window.
 KEY = getattr(D, "PRESENT_KEY", "ttt")
-OUT = os.path.join(HERE, "slides", STEM + "_Presentation.html")
+OUT = os.path.join(HERE, os.pardir, "docs", "slides", STEM + "_Presentation.html")
 
 
 def b64(path, mime):
@@ -537,10 +537,10 @@ def build_notes_page(nnotes):
 
 
 def main():
-    font = b64(os.path.join(HERE, "fonts", "SpaceGrotesk-latin.woff2"), "font/woff2")
+    font = b64(os.path.join(HERE, os.pardir, "docs", "fonts", "SpaceGrotesk-latin.woff2"), "font/woff2")
     # Only pay for the screenshot if a slide actually shows it.
-    uses_shot = any('src="../shots/02_hard_probs.png"' in s["panels"] for s in D.SLIDES)
-    shot = b64(os.path.join(HERE, "shots", "02_hard_probs.png"), "image/png") if uses_shot else ""
+    uses_shot = any('src="../figures/02_hard_probs.png"' in s["panels"] for s in D.SLIDES)
+    shot = b64(os.path.join(HERE, os.pardir, "docs", "figures", "02_hard_probs.png"), "image/png") if uses_shot else ""
 
     css = D.CSS
     # inline the font, drop the latin-ext face (not needed for this copy)
@@ -555,7 +555,7 @@ def main():
     body = []
     nnotes = []
     for idx, s in enumerate(D.SLIDES, 1):
-        panels = s["panels"].replace('src="../shots/02_hard_probs.png"', 'src="%s"' % shot)
+        panels = s["panels"].replace('src="../figures/02_hard_probs.png"', 'src="%s"' % shot)
         pg = '<div class="pagenum %s">%02d / %02d</div>' % (s["page"], idx, len(D.SLIDES))
         seq = ' data-seq="%d"' % s["seq"] if s.get("seq") else ""
         body.append('<section class="slide"%s><div class="frame">%s</div>%s</section>'
@@ -582,7 +582,7 @@ def main():
     with open(OUT, "w") as fh:
         fh.write(html)
 
-    notes_out = os.path.join(HERE, "slides", STEM + "_Notes.html")
+    notes_out = os.path.join(HERE, os.pardir, "docs", "slides", STEM + "_Notes.html")
     with open(notes_out, "w") as fh:
         fh.write(build_notes_page(nnotes))
 

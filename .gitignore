@@ -6,3 +6,6 @@ __pycache__/
 
 # trained weights and datasets: rebuilt by the scripts in server/
 server/*.npz
+
+# local machine details, never committed
+run-local.sh

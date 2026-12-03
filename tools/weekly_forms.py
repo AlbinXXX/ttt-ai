@@ -7,14 +7,19 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "reports")
+
+# Deliverables live under docs/; this file is a tool that writes them.
+DOCS = os.path.join(HERE, os.pardir, "docs")
+DOCS_SLIDES = os.path.join(DOCS, "slides")
+DOCS_REPORTS = os.path.join(DOCS, "reports")
+OUT = DOCS_REPORTS
 
 STUDENT = "Albin Rushiti"
 PROJECT = "Tic-Tac-Toe AI (Project Bank #36)"
 GROUP = "Tetovo"
 DATE = "25 November 2026"
 # Set this once the repository is pushed and shared with the professor.
-REPO = ""
+REPO = "https://github.com/AlbinXXX/ttt-ai"
 
 CSS = """
 @page { size: A4; margin: 12mm 13mm 11mm; }

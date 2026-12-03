@@ -1,0 +1,7 @@
+#!/bin/bash
+# Copy to run-local.sh and fill in your own host. run-local.sh is gitignored,
+# so the machine details never reach the repository.
+export TTT_SSH_TARGET="user@your-host"
+export TTT_SSH_OPTS="-o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3"
+export TTT_REMOTE_DIR="~/ttt-ai"
+exec python3 client/web.py "$@"

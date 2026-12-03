@@ -10,7 +10,8 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), os.pardir, "src"))
 np.seterr(all="ignore")
 import ttt
 from serve import Model, board_from_str, handle
