@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# runtime noise from the local web client
+.web.log
+
+# trained weights and datasets: rebuilt by the scripts in server/
+server/*.npz

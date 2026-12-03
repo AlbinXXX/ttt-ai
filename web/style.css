@@ -1,0 +1,461 @@
+/* Tic-Tac-Toe AI -- Neo-Grid Bold: putty ground, paper / ink / lemon panels,
+   Space Grotesk 700 uppercase display, JetBrains Mono labels, zero radius,
+   zero shadows. Same system as the slide deck. */
+@font-face { font-family:"Space Grotesk"; font-style:normal; font-weight:300 700;
+  src:url(/SpaceGrotesk-latin.woff2) format("woff2"); font-display:swap; }
+
+:root {
+  --bg:#ECECE8; --ink:#0A0A0A; --paper:#F5F4EF; --accent:#E6FF3D; --muted:#8A8A85;
+  --gap:12px;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Space Grotesk", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,dl,dd,dt,ol,li { margin:0; }
+code, .mono { font-family:"JetBrainsMono Nerd Font","JetBrains Mono",ui-monospace,monospace; }
+
+/* ------------------------------------------------------------- header */
+.top {
+  display:flex; flex-wrap:wrap; gap:var(--gap); align-items:stretch;
+  justify-content:space-between; padding:20px 20px 0;
+}
+.brand { background:var(--accent); padding:22px 26px; flex:1 1 520px; }
+.brand h1 {
+  font-size:38px; font-weight:700; text-transform:uppercase; letter-spacing:-.018em;
+  line-height:.98;
+}
+.brand h1 span {
+  display:block; margin:8px 0 0; padding:0; background:none; font-size:15px;
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace; font-weight:400;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink); opacity:.72;
+  vertical-align:baseline;
+}
+.brand .sub { margin-top:14px; font-size:16px; line-height:1.35; max-width:46ch; }
+
+.hostcard { background:var(--ink); color:var(--paper); padding:18px 22px; min-width:330px; }
+.hostcard .row { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700;
+  text-transform:uppercase; letter-spacing:-.005em; }
+.dot { width:10px; height:10px; background:var(--muted); flex:none; }
+.dot.up { background:var(--accent); }
+.dot.down { background:var(--paper); }
+.hostcard dl { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 18px; margin-top:16px; }
+.hostcard dt {
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:10px; letter-spacing:.12em; text-transform:uppercase; opacity:.6;
+}
+.hostcard dd { margin-top:3px; font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
+
+/* ------------------------------------------------------------- layout */
+main {
+  display:grid; grid-template-columns:300px minmax(340px,1fr) 380px;
+  gap:var(--gap); padding:var(--gap) 20px 0; align-items:start;
+}
+.panel { background:var(--paper); padding:22px 24px; }
+.panel h2 {
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.62; font-weight:400;
+}
+.panel h2:not(:first-child) { margin-top:28px; }
+.hint { margin:8px 0 14px; font-size:14px; line-height:1.35; opacity:.75; }
+
+/* ----------------------------------------------------------- controls */
+.diffs { display:grid; gap:8px; }
+.diffs button {
+  display:block; width:100%; text-align:left; padding:12px 14px; cursor:pointer;
+  border:1.5px solid var(--ink); background:var(--paper); font:inherit; color:var(--ink);
+  border-radius:0; transition:background .12s;
+}
+.diffs button:hover { background:#e9e9e3; }
+.diffs button.on { background:var(--accent); }
+.diffs b { display:block; font-size:19px; font-weight:700; text-transform:uppercase;
+  letter-spacing:-.01em; line-height:1; }
+.diffs span {
+  display:block; margin-top:6px; font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.7;
+}
+.diffs em { display:block; font-style:normal; margin-top:5px; font-size:13px; line-height:1.3; opacity:.72; }
+
+.sides { display:flex; gap:8px; }
+.sides button {
+  flex:1; padding:12px 8px; cursor:pointer; border:1.5px solid var(--ink);
+  background:var(--paper); color:var(--ink); font-weight:700; font-size:24px;
+  line-height:1; border-radius:0;
+}
+.sides button span {
+  display:block; margin-top:6px; font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:10px; font-weight:400; letter-spacing:.12em; text-transform:uppercase; opacity:.7;
+}
+.sides button.on { background:var(--accent); }
+
+.toggle { display:flex; gap:10px; align-items:center; margin-top:18px; font-size:13px; }
+.toggle input { accent-color:var(--ink); width:16px; height:16px; }
+
+.btnrow { display:flex; gap:8px; margin-top:18px; }
+.btnrow button {
+  flex:1; padding:13px 10px; cursor:pointer; border:1.5px solid var(--ink);
+  background:var(--paper); color:var(--ink); border-radius:0;
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+}
+.btnrow button:hover { background:#e9e9e3; }
+.btnrow .primary { background:var(--ink); color:var(--paper); }
+.btnrow .primary:hover { background:#262626; }
+
+.score { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.score div { border:1.5px solid var(--ink); padding:12px 8px; text-align:center; }
+.score strong { display:block; font-size:34px; font-weight:700; line-height:1;
+  font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+.score span {
+  display:block; margin-top:6px; font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; opacity:.65;
+}
+
+/* -------------------------------------------------------------- board */
+.boardwrap { display:flex; flex-direction:column; align-items:center; }
+
+/* ================================================================ layout
+   One screen. The board must never be scrolled to, so the page is a fixed
+   three-column grid at viewport height and the cell size is derived from
+   whatever height is left over. */
+html, body { height:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); overflow:hidden;
+  font-family:"Space Grotesk", system-ui, sans-serif; }
+
+header.top {
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  padding:10px 20px; background:var(--ink); color:var(--paper); height:56px;
+  box-sizing:border-box;
+}
+header.top h1 { margin:0; font-size:19px; font-weight:700; letter-spacing:-.01em;
+  text-transform:uppercase; white-space:nowrap; }
+header.top h1 span {
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:10px; letter-spacing:.14em; opacity:.55; margin-left:10px;
+  text-transform:uppercase; font-weight:400;
+}
+header.top .facts { display:flex; gap:20px; margin-left:auto; flex-wrap:wrap;
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace; font-size:11px; }
+header.top .facts span { display:flex; align-items:center; gap:7px; }
+header.top .facts em { font-style:normal; opacity:.5; letter-spacing:.12em;
+  text-transform:uppercase; }
+header.top .facts strong { font-weight:700; }
+header.top .dot { width:8px; height:8px; background:var(--muted); display:block; }
+header.top .dot.up { background:var(--accent); }
+
+main {
+  display:grid; grid-template-columns:230px minmax(0,1fr) 270px; gap:14px;
+  padding:14px 16px; height:calc(100vh - 56px); box-sizing:border-box;
+}
+.rail { display:flex; flex-direction:column; gap:7px; min-height:0;
+  overflow-y:auto; padding-right:4px; }
+.rail h2 { font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:10px; letter-spacing:.14em; text-transform:uppercase; opacity:.55;
+  margin:10px 0 2px; font-weight:400; }
+.rail h2:first-child { margin-top:0; }
+.rail .hint { margin:2px 0 0; font-size:11px; line-height:1.35; opacity:.65; }
+.rail .foot { margin-top:auto; opacity:.5; }
+
+.stage { display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:12px; min-height:0; }
+
+/* ------------------------------------------------- split scoreboard */
+.vsbar {
+  display:grid; grid-template-columns:1fr 136px 1fr; align-items:stretch;
+  width:100%; border:1.5px solid var(--ink); background:var(--paper);
+}
+.vsbar[hidden] { display:none; }
+.vsbar .side { display:flex; flex-direction:column; gap:3px; padding:11px 16px; }
+.vsbar .side.r { text-align:right; align-items:flex-end; }
+.vsbar .who { display:flex; align-items:center; gap:8px;
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+.vsbar .side.r .who { flex-direction:row-reverse; }
+.vsbar .num { font-size:38px; line-height:1; font-weight:700; letter-spacing:-.03em; }
+.vsbar .meta { font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:10px; letter-spacing:.06em; opacity:.7; }
+.vsbar .meta.dim { opacity:.45; }
+.vsbar .mid {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--ink); color:var(--paper); gap:1px;
+}
+.vsbar .mid strong { font-size:28px; line-height:1; font-weight:700; }
+.vsbar .mid span { font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:9px; letter-spacing:.12em; text-transform:uppercase; opacity:.6; }
+.vsbar .mid .fx { color:var(--accent); opacity:1; margin-top:6px; font-size:9px;
+  line-height:1.3; padding:0 8px; text-align:center; letter-spacing:.06em; }
+.hidden-cell { display:none; }
+.vsbar .chip { width:22px; height:22px; border:1.5px solid var(--ink); flex:none;
+  display:flex; align-items:center; justify-content:center; font-size:12px;
+  font-weight:700; font-family:"Space Grotesk",sans-serif; }
+.vsbar .chip.x { background:var(--ink); color:var(--paper); }
+.vsbar .chip.o { background:var(--accent); color:var(--ink); }
+.vsbar .side.turn { background:var(--accent); }
+
+/* ------------------------------------------------------------- board */
+.board {
+  display:grid; gap:6px;
+  /* the scoreboard, status bar, legend and padding all come off the top
+     before a single cell is drawn, so the board can never push them away */
+  --cell: min(98px,
+               calc((100vh - 368px) / var(--n, 3)),
+               calc((100vw - 640px) / var(--n, 3)));
+  grid-auto-rows: var(--cell);
+  justify-content:center; margin-inline:auto; flex:none;
+}
+.board .cell { width:var(--cell); height:var(--cell);
+  font-size:calc(var(--cell) * .5); }
+.board[data-n="5"] .cell, .board[data-n="6"] .cell { font-size:calc(var(--cell) * .44); }
+
+.legend { display:flex; align-items:center; gap:14px; width:100%;
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:10px; letter-spacing:.1em; text-transform:uppercase; opacity:.65; }
+
+.science { font-size:12px; }
+.science ol { list-style:none; padding:0; margin:6px 0 0; display:grid; gap:5px;
+  max-height:30vh; overflow-y:auto; }
+.science li { border:1.5px solid var(--ink); padding:7px 9px; font-size:11px;
+  background:var(--paper); line-height:1.35; }
+
+.status {
+  align-self:stretch; padding:14px 16px; margin-bottom:18px; background:var(--paper);
+  border:1.5px solid var(--ink); font-size:15px; font-weight:700;
+  text-transform:uppercase; letter-spacing:-.005em;
+}
+.status.good { background:var(--accent); }
+.status.bad { background:var(--ink); color:var(--paper); }
+.status.tie { background:var(--paper); }
+
+/* ------------------------------------------------- the model is thinking */
+.status.thinking { background:var(--ink); color:var(--paper); }
+.status.thinking .dots i {
+  display:inline-block; width:7px; height:7px; margin-left:4px;
+  background:var(--accent); animation:tdot 1s ease-in-out infinite;
+}
+.status.thinking .dots i:nth-child(2) { animation-delay:.16s; }
+.status.thinking .dots i:nth-child(3) { animation-delay:.32s; }
+@keyframes tdot { 0%,70%,100% { opacity:.25; transform:translateY(0); }
+                  35% { opacity:1; transform:translateY(-4px); } }
+/* the board is not clickable while the model is deciding, so say so */
+body.thinking .board { opacity:.62; }
+body.thinking .cell:not(.taken) { cursor:progress; }
+@media (prefers-reduced-motion: reduce) {
+  .status.thinking .dots i { animation:none; opacity:1; }
+}
+
+/* ------------------------------------------------------ who is who */
+.players { display:flex; gap:10px; align-self:stretch; margin-bottom:12px; }
+.players span {
+  flex:1; display:flex; align-items:center; gap:9px; padding:9px 12px;
+  border:1.5px solid var(--ink); background:var(--paper);
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:12px; letter-spacing:.09em; text-transform:uppercase;
+}
+.players .chip {
+  width:26px; height:26px; border:1.5px solid var(--ink); flex:none;
+  display:flex; align-items:center; justify-content:center;
+  font-family:inherit; font-weight:700; font-size:14px;
+}
+.players .chip.x { background:var(--ink); color:var(--paper); }
+.players .chip.o { background:var(--accent); color:var(--ink); }
+.players span.turn { background:var(--accent); }
+
+.cell {
+  position:relative; border:1.5px solid var(--ink); border-radius:0; background:var(--paper);
+  cursor:pointer; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  font-family:inherit; font-weight:700; font-size:54px; line-height:1; color:var(--ink);
+  transition:background .1s;
+}
+.cell:hover:not(.taken) { background:#e4e4de; }
+.cell.taken { cursor:default; }
+.cell.x { background:var(--ink); color:var(--paper); }
+.cell.o { background:var(--accent); color:var(--ink); }
+/* The winning line must be visible on BOTH players' cells. .cell.x paints the
+   cell with --ink, so an --ink outline on it was invisible: the win was real
+   but you could not see which four cells made it. */
+.cell.winline { outline:6px solid var(--ink); outline-offset:-6px; z-index:2; }
+.cell.winline.x { outline-color:var(--accent); }
+.cell.winline.o { outline-color:var(--ink); }
+.cell.winline::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  box-shadow:inset 0 0 0 2px var(--paper);
+}
+.cell.winline.x::after { box-shadow:inset 0 0 0 2px var(--ink); }
+.cell.chosen { box-shadow:inset 0 0 0 5px var(--ink); }
+.cell.chosen.o { box-shadow:inset 0 0 0 5px var(--ink); }
+.cell .fill {
+  position:absolute; left:0; right:0; bottom:0; background:var(--accent);
+  transition:height .45s cubic-bezier(.2,.8,.2,1); pointer-events:none;
+}
+.cell .pct {
+  position:absolute; left:0; right:0; bottom:7px; text-align:center;
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:13px; font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums;
+}
+.cell.dim .pct { opacity:.55; }
+
+.legend .grow { flex:1; }
+.sw { display:inline-block; width:11px; height:11px; margin-right:6px; vertical-align:-1px; }
+.sw.opt { background:var(--accent); border:1.5px solid var(--ink); }
+.sw.blunder { background:var(--ink); }
+
+/* ---------------------------------------------------------------- log */
+.log ol { list-style:none; padding:0; display:grid; gap:8px; max-height:340px; overflow-y:auto; }
+.log li { border:1.5px solid var(--ink); padding:11px 13px; font-size:13px; background:var(--paper); }
+.log li .hd { display:flex; justify-content:space-between; align-items:center;
+  font-weight:700; text-transform:uppercase; font-size:15px; letter-spacing:-.005em; }
+.log li .hd .tag {
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace; font-size:10px;
+  letter-spacing:.1em; padding:4px 8px; background:var(--accent); color:var(--ink);
+}
+.log li.blunder .hd .tag { background:var(--ink); color:var(--paper); }
+.log li .meta {
+  margin-top:5px; font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:11px; letter-spacing:.04em; opacity:.72; font-variant-numeric:tabular-nums;
+}
+.log .empty { text-align:center; opacity:.55; border-style:dashed; }
+
+.analysis { margin-top:24px; }
+.analysis table { width:100%; border-collapse:collapse; font-size:12px; }
+.analysis th {
+  text-align:left; padding:7px 8px; border-bottom:1.5px solid var(--ink);
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:400; opacity:.7;
+}
+.analysis td { padding:7px 8px; border-bottom:1.5px solid rgba(10,10,10,.14);
+  font-variant-numeric:tabular-nums; }
+.analysis td.cell-id { font-weight:700; font-size:15px; }
+.analysis tr.best td.cell-id::after { content:"\00a0\25A0"; color:var(--ink); font-size:9px;
+  vertical-align:2px; }
+.analysis .mini { display:inline-block; height:7px; background:var(--ink); vertical-align:1px; }
+.analysis .mini.m2 { background:var(--ink); opacity:.55; }
+.analysis .mini.m3 { background:var(--accent); outline:1px solid var(--ink); }
+
+footer {
+  display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  padding:20px; margin-top:var(--gap);
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.62;
+}
+
+/* ------------------------------------------------------ phone + motion */
+@media (max-width:1100px) { main { grid-template-columns:1fr; } .hostcard { min-width:0; } }
+@media (max-width:760px) {
+  .top { padding:12px 12px 0; }
+  main { padding:var(--gap) 12px 0; }
+  footer { padding:14px 12px; }
+  .panel { padding:16px; }
+  .brand { padding:18px; }
+  .brand h1 { font-size:30px; }
+  .board { grid-template-columns:repeat(3,1fr); grid-auto-rows:1fr; width:100%;
+    max-width:340px; aspect-ratio:1; }
+  .cell { font-size:44px; min-height:44px; }
+  .hostcard dl { grid-template-columns:repeat(2,1fr); }
+}
+.cell, .diffs button, .sides button, .btnrow button { min-height:44px; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+
+/* the glyph sits above the probability fill of the position the model read */
+.cell { isolation:isolate; }
+.cell .g { position:relative; z-index:2; }
+.cell .fill { z-index:0; }
+.cell .pct { z-index:3; }
+
+/* ------------------------------------------------- live battle tally */
+.versus { margin-top:24px; }
+table.vs { width:100%; border-collapse:collapse; margin-top:12px; }
+table.vs th {
+  text-align:left; padding:7px 8px; border-bottom:1.5px solid var(--ink);
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:400;
+}
+table.vs th:nth-child(2) { background:var(--accent); }
+table.vs th:nth-child(3) { background:var(--ink); color:var(--paper); }
+table.vs td { padding:7px 8px; border-bottom:1.5px solid rgba(10,10,10,.14); font-size:13px; }
+table.vs td.k {
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:10px; letter-spacing:.1em; text-transform:uppercase; opacity:.72; width:40%;
+}
+table.vs td.n { font-variant-numeric:tabular-nums; font-weight:700; }
+table.vs tr:last-child td { border-bottom:0; background:var(--accent); }
+.cell.thinking { animation:pulseCell .7s ease-in-out infinite; }
+@keyframes pulseCell { 0%,100% { background:var(--paper); } 50% { background:var(--accent); } }
+body.battling .cell { cursor:default; }
+
+/* ------------------------------------------- boards larger than 3x3 */
+.board { grid-auto-rows:1fr; }
+.board[data-n="3"] { grid-template-columns:repeat(3,108px); grid-auto-rows:108px; }
+.board[data-n="4"] { width:452px; aspect-ratio:1; }
+.board[data-n="5"] { width:470px; aspect-ratio:1; gap:8px; }
+.board[data-n="6"] { width:486px; aspect-ratio:1; gap:7px; }
+.board[data-n="4"] .cell { font-size:40px; }
+.board[data-n="5"] .cell { font-size:32px; }
+.board[data-n="6"] .cell { font-size:26px; }
+.board[data-n="5"] .cell .pct, .board[data-n="6"] .cell .pct { font-size:10px; bottom:4px; }
+body.bigboard .toggle, body.bigboard #analyse { opacity:.45; }
+#analyse:disabled { cursor:not-allowed; }
+#sizes button span { text-transform:none; letter-spacing:.06em; }
+.log li.unchecked { border-style:dashed; }
+.log li.unchecked .hd .tag { background:var(--paper); color:var(--ink);
+  box-shadow:inset 0 0 0 1.5px var(--ink); }
+.log li.alg .hd .tag { background:var(--ink); color:var(--paper); }
+.log li.alg.unchecked .hd .tag { background:var(--paper); color:var(--ink); }
+.btnrow .wide { flex:1 1 100%; }
+.diffs button:disabled { opacity:.4; cursor:not-allowed; }
+.diffs button:disabled:hover { background:var(--paper); }
+
+/* ------------------------------------------ rail: fit 230px, never scroll sideways */
+.rail { overflow-x:hidden; }
+.rail .sides { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.rail .sides.col { grid-template-columns:1fr; }
+.rail #diffs { grid-template-columns:repeat(3,1fr); }
+.rail .sides button {
+  font-size:13px; padding:8px 8px; text-align:left; line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.rail .sides button b { display:block; font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:-.005em; }
+.rail .sides button span { margin-top:3px; font-size:9px; letter-spacing:.09em; }
+.rail .btnrow { display:flex; gap:6px; margin-top:8px; }
+.rail .btnrow button { flex:1; padding:9px 4px; font-size:10px; letter-spacing:.08em; }
+.rail button.wide { width:100%; margin-top:6px; padding:9px 6px; font-size:10px;
+  letter-spacing:.08em; text-transform:uppercase; border:1.5px solid var(--ink);
+  background:var(--paper); cursor:pointer; font-family:inherit; }
+.rail button.wide:hover { background:#e9e9e3; }
+.rail .toggle { margin-top:10px; font-size:11px; }
+.rail .toggle input { width:14px; height:14px; }
+
+.science ol { max-height:38vh; }
+.science .log li, .log.science li { font-size:11px; padding:7px 9px; }
+.log.science li .hd { font-size:10px; }
+
+/* ------------------------------------------- who is winning (gauntlet) */
+#gauntlet { margin-bottom:6px; }
+.grow-row { border:1.5px solid var(--ink); background:var(--paper);
+  padding:8px 9px; margin-bottom:6px; }
+.grow-row.pending { opacity:.4; }
+.gr-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.gr-name { font-weight:700; font-size:12px; text-transform:uppercase;
+  letter-spacing:-.005em; line-height:1.15; }
+.gr-verdict { font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace;
+  font-size:9px; letter-spacing:.1em; text-transform:uppercase; padding:2px 6px;
+  border:1.5px solid var(--ink); white-space:nowrap; }
+.gr-verdict.win { background:var(--accent); }
+.gr-verdict.loss { background:var(--ink); color:var(--paper); }
+.gr-verdict.draw, .gr-verdict.pending { background:var(--paper); }
+.gr-bar { display:flex; height:9px; margin:7px 0 5px; border:1.5px solid var(--ink);
+  background:var(--paper); overflow:hidden; }
+.gr-bar i { display:block; height:100%; }
+.gr-bar i.w { background:var(--accent); }
+.gr-bar i.d { background:repeating-linear-gradient(90deg,
+  var(--muted) 0 2px, transparent 2px 4px); }
+.gr-bar i.l { background:var(--ink); }
+.gr-foot { display:flex; flex-direction:column; gap:1px;
+  font-family:"JetBrainsMono Nerd Font","JetBrains Mono",monospace; font-size:9px;
+  letter-spacing:.04em; }
+.gr-foot .dim { opacity:.5; }
+
+.rail button.wide.primary { background:var(--ink); color:var(--paper); font-weight:700; }
+.rail button.wide.primary:hover { background:#222; }

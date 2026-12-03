@@ -1,0 +1,10 @@
+sampling 12000 positions on 4x4_k4 ...
+  12000 distinct positions
+  labelled   2000 / 12000  (218s)
+  labelled   4000 / 12000  (389s)
+  labelled   6000 / 12000  (542s)
+  labelled   8000 / 12000  (678s)
+  labelled  10000 / 12000  (830s)
+  labelled  12000 / 12000  (995s)
+  labelling took 995s
+wrote /Volumes/SSD/ttt-ai/data_4x4_k4.npz  (10200 train, 1800 held out)

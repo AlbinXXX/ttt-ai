@@ -1,0 +1,7 @@
+sampling 4600 positions on 3x3_k3 ...
+  board exhausted at 4515 distinct positions (asked for 4600)
+  4515 distinct positions
+  labelled   2000 / 4515  (1s)
+  labelled   4000 / 4515  (1s)
+  labelling took 2s
+wrote /Volumes/SSD/ttt-ai/data_3x3_k3.npz  (3837 train, 678 held out)

@@ -1,0 +1,5 @@
+sampling 3000 positions on 6x6_k4 ...
+  3000 distinct positions
+  labelled   2000 / 3000  (603s)
+  labelling took 900s
+wrote /Volumes/SSD/ttt-ai/data_6x6_k4.npz  (2550 train, 450 held out)

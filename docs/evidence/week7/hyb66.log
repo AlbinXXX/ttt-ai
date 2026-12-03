@@ -1,0 +1,77 @@
+=============== top-k 4, search depth 2 ===============
+
+6x6_k4 -- can the network beat the search it copied?
+hybrid = policy orders the moves, searches only its top 4, depth 2
+
+COST PER MOVE (mean over 90 held-out positions)
+  classifier alone             0.0175 ms         0 nodes
+  policy + search              0.8366 ms        53 nodes
+  plain alpha-beta d2          2.3517 ms       170 nodes
+  plain alpha-beta d4        127.2837 ms      8946 nodes
+
+HEAD TO HEAD (win / draw / loss for the first named)
+  classifier alone   vs alpha-beta d2    0.0 / 0.0 / 100.0   (80 games)
+  policy + search    vs alpha-beta d2    7.5 / 0.0 / 92.5   (80 games, 3s)
+  classifier alone   vs alpha-beta d4    8.3 / 0.0 / 91.7   (24 games)
+  policy + search    vs alpha-beta d4    12.5 / 0.0 / 87.5   (24 games, 36s)
+  policy + search    vs classifier alone  78.8 / 0.0 / 21.2   (80 games)
+
+wrote /Volumes/SSD/ttt-ai/hybridresults_6x6_k4_top4_d2.json
+=============== top-k 6, search depth 2 ===============
+
+6x6_k4 -- can the network beat the search it copied?
+hybrid = policy orders the moves, searches only its top 6, depth 2
+
+COST PER MOVE (mean over 90 held-out positions)
+  classifier alone             0.0167 ms         0 nodes
+  policy + search              0.9668 ms        65 nodes
+  plain alpha-beta d2          2.3384 ms       170 nodes
+  plain alpha-beta d4        126.7374 ms      8946 nodes
+
+HEAD TO HEAD (win / draw / loss for the first named)
+  classifier alone   vs alpha-beta d2    0.0 / 0.0 / 100.0   (80 games)
+  policy + search    vs alpha-beta d2    15.0 / 3.8 / 81.2   (80 games, 3s)
+  classifier alone   vs alpha-beta d4    8.3 / 0.0 / 91.7   (24 games)
+  policy + search    vs alpha-beta d4    20.8 / 0.0 / 79.2   (24 games, 37s)
+  policy + search    vs classifier alone  87.5 / 0.0 / 12.5   (80 games)
+
+wrote /Volumes/SSD/ttt-ai/hybridresults_6x6_k4_top6_d2.json
+=============== top-k 10, search depth 2 ===============
+
+6x6_k4 -- can the network beat the search it copied?
+hybrid = policy orders the moves, searches only its top 10, depth 2
+
+COST PER MOVE (mean over 90 held-out positions)
+  classifier alone             0.0173 ms         0 nodes
+  policy + search              1.2107 ms        81 nodes
+  plain alpha-beta d2          2.4120 ms       170 nodes
+  plain alpha-beta d4        128.5423 ms      8946 nodes
+
+HEAD TO HEAD (win / draw / loss for the first named)
+  classifier alone   vs alpha-beta d2    0.0 / 0.0 / 100.0   (80 games)
+  policy + search    vs alpha-beta d2    22.5 / 1.2 / 76.2   (80 games, 3s)
+  classifier alone   vs alpha-beta d4    8.3 / 0.0 / 91.7   (24 games)
+  policy + search    vs alpha-beta d4    29.2 / 0.0 / 70.8   (24 games, 36s)
+  policy + search    vs classifier alone  97.5 / 0.0 / 2.5   (80 games)
+
+wrote /Volumes/SSD/ttt-ai/hybridresults_6x6_k4_top10_d2.json
+=============== top-k 6, search depth 4 ===============
+
+6x6_k4 -- can the network beat the search it copied?
+hybrid = policy orders the moves, searches only its top 6, depth 4
+
+COST PER MOVE (mean over 90 held-out positions)
+  classifier alone             0.0182 ms         0 nodes
+  policy + search             64.7423 ms      4459 nodes
+  plain alpha-beta d2          2.3789 ms       170 nodes
+  plain alpha-beta d4        125.8676 ms      8946 nodes
+
+HEAD TO HEAD (win / draw / loss for the first named)
+  classifier alone   vs alpha-beta d2    0.0 / 0.0 / 100.0   (80 games)
+  policy + search    vs alpha-beta d2    13.8 / 0.0 / 86.2   (80 games, 31s)
+  classifier alone   vs alpha-beta d4    8.3 / 0.0 / 91.7   (24 games)
+  policy + search    vs alpha-beta d4    25.0 / 0.0 / 75.0   (24 games, 48s)
+  policy + search    vs classifier alone  91.2 / 0.0 / 8.8   (80 games)
+
+wrote /Volumes/SSD/ttt-ai/hybridresults_6x6_k4_top6_d4.json
+ALL-DONE-HYB66 Wed Dec  2 18:33:04 CET 2026
