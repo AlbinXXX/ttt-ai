@@ -1,29 +1,23 @@
 #!/usr/bin/env python3
 """Emit the deck as one self-contained, animated HTML presentation.
 
-Single file: the font and the screenshot are inlined, so it runs from a USB
-stick with no server. Click or arrow keys to advance. Press P for a presenter
-window that only you see — notes, timer, and a preview of the next slide.
+Single file: the font and the figures are inlined, so it runs from a USB
+stick or GitHub Pages with no server. Click or arrow keys to advance. In the
+private build, P opens a presenter window with notes, timer and next slide.
 """
 import base64
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Which deck to emit. Default keeps the original behaviour.
-DECK_MODULE = sys.argv[1] if len(sys.argv) > 1 else "pitch_deck"
-D = __import__(DECK_MODULE)
-
-STEM = getattr(D, "PRESENT_STEM", "AlbinRushiti_TicTacToeAI")
-TITLE = getattr(D, "PRESENT_TITLE", "Tic-Tac-Toe AI")
-# Each deck gets its own localStorage channel, so two decks open at once do
-# not drive each other's notes window.
-KEY = getattr(D, "PRESENT_KEY", "ttt")
-OUT = os.path.join(HERE, os.pardir, "docs", "slides", STEM + "_Presentation.html")
-
+# This module is a library: build_site.py calls render() once per week.
+# render(public=True) strips every speaker note and the presenter window, so
+# the published file carries no notes at all; render(public=False) is the
+# private copy Albin presents from.
 
 def b64(path, mime):
     with open(path, "rb") as fh:
@@ -376,7 +370,7 @@ RUNTIME_JS = """
     else if (k === "ArrowLeft" || k === "PageUp" || k === "ArrowUp") { prev(); e.preventDefault(); }
     else if (k === "Home") show(0);
     else if (k === "End") show(n - 1);
-    else if (k === "p" || k === "P") openPresenter();
+    else if ((k === "p" || k === "P") && NOTES.length) openPresenter();
     else if (k === "f" || k === "F") {
       if (document.fullscreenElement) document.exitFullscreen();
       else document.documentElement.requestFullscreen();
@@ -514,7 +508,7 @@ NOTES_PAGE_JS = """
 """
 
 
-def build_notes_page(nnotes):
+def build_notes_page(notes, title, key):
     return (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
@@ -530,68 +524,57 @@ def build_notes_page(nnotes):
         "<footer><b>\u2190 \u2192</b> change slide &nbsp;&middot;&nbsp; <b>T</b> start / pause timer"
         " &nbsp;&middot;&nbsp; <b>R</b> reset &nbsp;&middot;&nbsp; keep this window on your own screen"
         "</footer><script>%s</script></body></html>"
-        % (TITLE, NOTES_PAGE_CSS, len(D.SLIDES),
-           NOTES_PAGE_JS.replace("__NOTES__", json.dumps(nnotes))
-                        .replace("__KEY__", json.dumps(KEY)))
-    ).replace("\u2190", "\u2190")
+        % (title, NOTES_PAGE_CSS, len(notes),
+           NOTES_PAGE_JS.replace("__NOTES__", json.dumps(notes))
+                        .replace("__KEY__", json.dumps(key))))
 
 
-def main():
-    font = b64(os.path.join(HERE, os.pardir, "docs", "fonts", "SpaceGrotesk-latin.woff2"), "font/woff2")
-    # Only pay for the screenshot if a slide actually shows it.
-    uses_shot = any('src="../figures/02_hard_probs.png"' in s["panels"] for s in D.SLIDES)
-    shot = b64(os.path.join(HERE, os.pardir, "docs", "figures", "02_hard_probs.png"), "image/png") if uses_shot else ""
+FIG_RE = re.compile(r'src="\.\./figures/([A-Za-z0-9_.-]+\.png)"')
 
-    css = D.CSS
-    # inline the font, drop the latin-ext face (not needed for this copy)
+
+def render(slides, css, title, key, public=True):
+    """One self-contained animated HTML deck. Fonts and figures are inlined."""
+    docs = os.path.join(HERE, os.pardir, "docs")
+    font = b64(os.path.join(docs, "fonts", "SpaceGrotesk-latin.woff2"), "font/woff2")
     css = css.replace("url(../fonts/SpaceGrotesk-latin.woff2)", "url(%s)" % font)
     i = css.find('@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700;\n  src: url(../fonts/SpaceGrotesk-latin-ext.woff2)')
     if i >= 0:
         j = css.find("}", css.find("unicode-range", i)) + 1
         css = css[:i] + css[j:]
-    # screen deck: no page breaks, dark surround
     css = css.replace("@page { size: 1920px 1080px; margin: 0; }", "")
 
-    body = []
-    nnotes = []
-    for idx, s in enumerate(D.SLIDES, 1):
-        panels = s["panels"].replace('src="../figures/02_hard_probs.png"', 'src="%s"' % shot)
-        pg = '<div class="pagenum %s">%02d / %02d</div>' % (s["page"], idx, len(D.SLIDES))
+    figs = {}
+
+    def inline(m):
+        name = m.group(1)
+        if name not in figs:
+            figs[name] = b64(os.path.join(docs, "figures", name), "image/png")
+        return 'src="%s"' % figs[name]
+
+    body, notes = [], []
+    for idx, s in enumerate(slides, 1):
+        panels = FIG_RE.sub(inline, s["panels"])
+        pg = '<div class="pagenum %s">%02d / %02d</div>' % (s["page"], idx, len(slides))
         seq = ' data-seq="%d"' % s["seq"] if s.get("seq") else ""
         body.append('<section class="slide"%s><div class="frame">%s</div>%s</section>'
                     % (seq, panels, pg))
-        nnotes.append(s["notes"])
+        notes.append(s["notes"])
 
+    hint = ("click or \u2192 to advance &middot; F = fullscreen" if public else
+            "click or \u2192 to advance &middot; <b>P = speaker notes window</b> &middot; F = fullscreen")
     js = (RUNTIME_JS
-          .replace("__NOTES__", json.dumps(nnotes))
+          .replace("__NOTES__", "[]" if public else json.dumps(notes))
           .replace("__PRES_CSS__", json.dumps(PRESENTER_CSS))
-          .replace("__KEY__", json.dumps(KEY))
-          .replace("__TITLE__", json.dumps(TITLE)))
-
+          .replace("__KEY__", json.dumps(key))
+          .replace("__TITLE__", json.dumps(title)))
     html = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
         "<title>%s</title>"
         "<style id='deck-css'>%s%s</style></head><body>"
         "<div id='progress'></div><div id='stage'>%s</div>"
-        "<div id='hint'>click or \\u2192 to advance &middot; <b>P = speaker notes window</b> &middot; F = fullscreen</div>"
+        "<div id='hint'>%s</div>"
         "<script>%s</script></body></html>"
-        % (TITLE, css, RUNTIME_CSS, "".join(body), js)
-    ).replace("\\u2192", "\u2192").replace("\\u2026", "\u2026")
-
-    with open(OUT, "w") as fh:
-        fh.write(html)
-
-    notes_out = os.path.join(HERE, os.pardir, "docs", "slides", STEM + "_Notes.html")
-    with open(notes_out, "w") as fh:
-        fh.write(build_notes_page(nnotes))
-
-    print("  %s" % OUT)
-    print("  %d slides, %.0f KB, self-contained" % (len(D.SLIDES), os.path.getsize(OUT) / 1024))
-    print("  %s" % notes_out)
-    print("  notes window, %.0f KB, follows the deck via shared browser storage"
-          % (os.path.getsize(notes_out) / 1024))
-
-
-if __name__ == "__main__":
-    main()
+        % (title, css, RUNTIME_CSS, "".join(body), hint, js)
+    )
+    return html, notes
