@@ -1,0 +1,16 @@
+self-play on 6x6_k4: 7 iterations x 120 games x 100 sims
+  iter 1: 1758 positions (14064 with symmetries), policy loss 3.238, value loss 0.595, 20s
+  iter 2: 3286 positions (26288 with symmetries), policy loss 3.011, value loss 0.430, 18s
+  iter 3: 4590 positions (36720 with symmetries), policy loss 2.784, value loss 0.436, 16s
+  iter 4: 5810 positions (46480 with symmetries), policy loss 2.676, value loss 0.233, 16s
+  iter 5: 7083 positions (56664 with symmetries), policy loss 2.669, value loss 0.313, 17s
+  iter 6: 8313 positions (66504 with symmetries), policy loss 2.396, value loss 0.241, 17s
+  iter 7: 9603 positions (76824 with symmetries), policy loss 2.316, value loss 0.021, 19s
+
+6x6_k4 -- win / draw / loss for US, 40 games each
+  opponent               policy alone (no search) policy + MCTS (100 sims)
+  alpha-beta d1          87.5 / 0.0 / 12.5        90.0 / 5.0 / 5.0
+  alpha-beta d2          25.0 / 0.0 / 75.0        40.0 / 5.0 / 55.0
+  alpha-beta d4          22.5 / 0.0 / 77.5        40.0 / 0.0 / 60.0
+  random                 100.0 / 0.0 / 0.0        100.0 / 0.0 / 0.0
+ALL-DONE-ZERO

@@ -7,6 +7,7 @@ Checks two tactics that need no search at all:
 Also reports what the TRAINING TARGET said about those moves, because if the
 label never insisted on the win, the network was never taught to take it.
 """
+import json
 import os
 import sys
 
@@ -28,6 +29,10 @@ def report(n, k, limit=4000):
     try:
         layers = B.load_model(n, k)
         d = np.load(B.paths(n, k)[0])
+        # Use the input encoding the model was trained with (week 10 added
+        # "feat"); serve.py does the same, see _enc_of().
+        with open(B.paths(n, k)[2]) as fh:
+            B.ENC = json.load(fh).get("encoding", "plain")
     except Exception as e:
         print("  %s: %s" % (B.tag(n, k), e))
         return

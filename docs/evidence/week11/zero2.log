@@ -1,0 +1,64 @@
+self-play on 6x6_k4: 55 iterations x 150 games x 100 sims
+  iter 1: 1573 positions (12584 with symmetries), policy loss 2.002, value loss 0.005, 16s
+  iter 2: 3095 positions (24760 with symmetries), policy loss 2.024, value loss 0.028, 16s
+  iter 3: 4636 positions (37088 with symmetries), policy loss 1.909, value loss 0.080, 18s
+  iter 4: 6218 positions (49744 with symmetries), policy loss 1.893, value loss 0.000, 19s
+  iter 5: 7794 positions (62352 with symmetries), policy loss 1.715, value loss 0.001, 20s
+  iter 6: 9291 positions (74328 with symmetries), policy loss 2.020, value loss 0.002, 20s
+  iter 7: 10830 positions (86640 with symmetries), policy loss 1.877, value loss 0.001, 21s
+  iter 8: 12367 positions (98936 with symmetries), policy loss 2.072, value loss 0.066, 23s
+  iter 9: 13899 positions (111192 with symmetries), policy loss 2.123, value loss 0.011, 23s
+  iter 10: 15382 positions (123056 with symmetries), policy loss 2.033, value loss 0.001, 24s
+  iter 11: 16966 positions (135728 with symmetries), policy loss 1.696, value loss 0.000, 26s
+  iter 12: 18499 positions (147992 with symmetries), policy loss 1.687, value loss 0.000, 27s
+  iter 13: 19985 positions (159880 with symmetries), policy loss 2.129, value loss 0.007, 28s
+  iter 14: 20000 positions (160000 with symmetries), policy loss 1.958, value loss 0.016, 28s
+  iter 15: 20000 positions (160000 with symmetries), policy loss 1.876, value loss 0.031, 27s
+  iter 16: 20000 positions (160000 with symmetries), policy loss 2.037, value loss 0.000, 28s
+  iter 17: 20000 positions (160000 with symmetries), policy loss 1.835, value loss 0.000, 28s
+  iter 18: 20000 positions (160000 with symmetries), policy loss 1.940, value loss 0.002, 27s
+  iter 19: 20000 positions (160000 with symmetries), policy loss 1.808, value loss 0.000, 27s
+  iter 20: 20000 positions (160000 with symmetries), policy loss 1.845, value loss 0.027, 27s
+  iter 21: 20000 positions (160000 with symmetries), policy loss 1.878, value loss 0.000, 28s
+  iter 22: 20000 positions (160000 with symmetries), policy loss 1.970, value loss 0.016, 27s
+  iter 23: 20000 positions (160000 with symmetries), policy loss 1.846, value loss 0.000, 28s
+  iter 24: 20000 positions (160000 with symmetries), policy loss 1.762, value loss 0.000, 26s
+  iter 25: 20000 positions (160000 with symmetries), policy loss 1.895, value loss 0.031, 26s
+  iter 26: 20000 positions (160000 with symmetries), policy loss 2.018, value loss 0.001, 28s
+  iter 27: 20000 positions (160000 with symmetries), policy loss 1.729, value loss 0.004, 27s
+  iter 28: 20000 positions (160000 with symmetries), policy loss 1.993, value loss 0.000, 27s
+  iter 29: 20000 positions (160000 with symmetries), policy loss 2.084, value loss 0.036, 28s
+  iter 30: 20000 positions (160000 with symmetries), policy loss 1.948, value loss 0.000, 27s
+  iter 31: 20000 positions (160000 with symmetries), policy loss 1.799, value loss 0.000, 27s
+  iter 32: 20000 positions (160000 with symmetries), policy loss 1.883, value loss 0.000, 29s
+  iter 33: 20000 positions (160000 with symmetries), policy loss 2.089, value loss 0.000, 27s
+  iter 34: 20000 positions (160000 with symmetries), policy loss 2.036, value loss 0.015, 27s
+  iter 35: 20000 positions (160000 with symmetries), policy loss 1.802, value loss 0.016, 27s
+  iter 36: 20000 positions (160000 with symmetries), policy loss 1.861, value loss 0.016, 27s
+  iter 37: 20000 positions (160000 with symmetries), policy loss 1.931, value loss 0.000, 27s
+  iter 38: 20000 positions (160000 with symmetries), policy loss 1.781, value loss 0.000, 29s
+  iter 39: 20000 positions (160000 with symmetries), policy loss 1.857, value loss 0.000, 27s
+  iter 40: 20000 positions (160000 with symmetries), policy loss 2.043, value loss 0.016, 27s
+  iter 41: 20000 positions (160000 with symmetries), policy loss 1.878, value loss 0.000, 27s
+  iter 42: 20000 positions (160000 with symmetries), policy loss 1.858, value loss 0.001, 27s
+  iter 43: 20000 positions (160000 with symmetries), policy loss 1.987, value loss 0.000, 27s
+  iter 44: 20000 positions (160000 with symmetries), policy loss 1.943, value loss 0.000, 27s
+  iter 45: 20000 positions (160000 with symmetries), policy loss 1.931, value loss 0.001, 27s
+  iter 46: 20000 positions (160000 with symmetries), policy loss 1.960, value loss 0.000, 28s
+  iter 47: 20000 positions (160000 with symmetries), policy loss 1.834, value loss 0.000, 28s
+  iter 48: 20000 positions (160000 with symmetries), policy loss 1.833, value loss 0.000, 28s
+  iter 49: 20000 positions (160000 with symmetries), policy loss 1.917, value loss 0.000, 27s
+  iter 50: 20000 positions (160000 with symmetries), policy loss 2.023, value loss 0.014, 27s
+  iter 51: 20000 positions (160000 with symmetries), policy loss 1.861, value loss 0.015, 27s
+  iter 52: 20000 positions (160000 with symmetries), policy loss 1.948, value loss 0.000, 27s
+  iter 53: 20000 positions (160000 with symmetries), policy loss 1.829, value loss 0.000, 27s
+  iter 54: 20000 positions (160000 with symmetries), policy loss 1.930, value loss 0.000, 27s
+  iter 55: 20000 positions (160000 with symmetries), policy loss 1.984, value loss 0.000, 28s
+
+6x6_k4 -- win / draw / loss for US, 30 games each
+  opponent               policy alone (no search) policy + MCTS (100 sims)
+  alpha-beta d1          66.7 / 6.7 / 26.7        86.7 / 0.0 / 13.3
+  alpha-beta d2          20.0 / 0.0 / 80.0        40.0 / 0.0 / 60.0
+  alpha-beta d4          16.7 / 0.0 / 83.3        33.3 / 0.0 / 66.7
+  random                 96.7 / 0.0 / 3.3         100.0 / 0.0 / 0.0
+ALL-DONE-ZERO2
