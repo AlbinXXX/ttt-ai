@@ -11,12 +11,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import weekly_forms as wf   # noqa: E402
 import week7_form           # noqa: E402
 
-DATES = {w: "25 November 2026" for w in range(1, 7)}
-DATES.update({7: "2 December 2026", 8: "9 December 2026"})
-# Weeks 9-12 report work that is already measured; the date is filled in on
-# the day each form is handed in.
-for _w in range(9, 13):
-    DATES[_w] = "Week %d lab session" % _w
+# The class meets on Thursdays; each form carries that week's Thursday, as on
+# the paper forms handed in at the session.
+DATES = {
+    1: "Thursday, 22 October 2026",
+    2: "Thursday, 29 October 2026",
+    3: "Thursday, 5 November 2026",
+    4: "Thursday, 12 November 2026",
+    5: "Thursday, 19 November 2026",
+    6: "Thursday, 26 November 2026",
+    7: "Thursday, 3 December 2026",
+    8: "Thursday, 10 December 2026",
+    9: "Thursday, 17 December 2026",
+    10: "Thursday, 24 December 2026",
+    11: "Thursday, 31 December 2026",
+    12: "Thursday, 7 January 2027",
+}
 
 EV = "docs/evidence/"
 
