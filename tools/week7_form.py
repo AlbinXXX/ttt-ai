@@ -13,7 +13,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import weekly_forms as wf
 
 wf.DATE = "2 December 2026"
-OUT = wf.OUT
 
 W7 = {
     "week": 7, "topic": "Generalising the method to larger boards",
@@ -27,8 +26,8 @@ W7 = {
         "Implemented and measured a hybrid in which the network orders and prunes the root moves and alpha-beta searches only its top 4 or 5.",
     ],
     "evidence": [
-        "Week 7 presentation (23 slides) submitted with this form.",
-        "docs/evidence/week7/: the four bigresults JSON files, the four model meta files, the data and evaluation logs, the two hybrid logs and the test_search output.",
+        "Week 7 presentation submitted with this form.",
+        "docs/evidence/week07/: the four bigresults JSON files, the four model meta files, the data and evaluation logs, the two hybrid logs and the test_search output.",
         "Headline numbers: held-out oracle agreement 95.3% / 80.3% / 47.5% / 41.6% from 3x3 to 6x6; losses to a two-ply search rise from 15% on 4x4 to 100% on 6x6; policy-guided search draws alpha-beta depth 6 on 4x4 across 120 games while visiting 205x fewer nodes.",
         wf.repo_line(),
     ],
@@ -40,24 +39,4 @@ W7 = {
 }
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
-    body = wf.render(W7)
-    doc = ("<!doctype html><html><head><meta charset='utf-8'><title>Week %d</title>"
-           "<style>%s</style></head><body>%s</body></html>" % (W7["week"], wf.CSS, body))
-    name = "AlbinRushiti_Week7_Report"
-    hp = os.path.join(OUT, name + ".html")
-    pdf = os.path.join(OUT, name + ".pdf")
-    with open(hp, "w") as fh:
-        fh.write(doc)
-    profile = tempfile.mkdtemp(prefix="chrome-form-")
-    subprocess.run(["chromium", "--headless", "--disable-gpu", "--no-sandbox",
-                    "--no-pdf-header-footer", "--user-data-dir=" + profile,
-                    "--virtual-time-budget=5000", "--print-to-pdf=" + pdf,
-                    "file://" + os.path.abspath(hp)],
-                   capture_output=True, timeout=120)
-    if not os.path.exists(pdf):
-        raise RuntimeError("failed to render %s" % pdf)
-    print("wrote %s" % pdf)
-    if not wf.REPO:
-        print("  NOTE: set REPO at the top of weekly_forms.py once the repo is shared,"
-              " then re-run to stamp the link in.")
+    sys.exit("Build with: python3 tools/build_site.py 7  (writes docs/week-07/)")

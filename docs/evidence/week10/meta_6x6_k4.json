@@ -1,0 +1,15 @@
+{
+  "sizes": [
+    324,
+    256,
+    256,
+    36
+  ],
+  "encoding": "feat",
+  "heldout_top1": 0.8911111111111111,
+  "params": 158244,
+  "train_rows": 36144,
+  "test_rows": 450,
+  "depth": 3,
+  "trained_s": 45.0
+}

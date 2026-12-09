@@ -1,0 +1,25 @@
+warm-started from the supervised net: [324, 256, 256, 36], held-out 0.891
+  8.9 simulations per legal move at the opening
+self-play on 6x6_k4: 14 iterations x 50 games x 320 sims
+  iter 1: 556 positions (4448 with symmetries), policy loss 1.922, value loss 0.197, 17s
+  iter 2: 1073 positions (8584 with symmetries), policy loss 1.595, value loss 0.147, 17s
+  iter 3: 1569 positions (12552 with symmetries), policy loss 1.357, value loss 0.113, 16s
+  iter 4: 2082 positions (16656 with symmetries), policy loss 1.770, value loss 0.007, 17s
+  iter 5: 2561 positions (20488 with symmetries), policy loss 1.408, value loss 0.005, 15s
+  iter 6: 3007 positions (24056 with symmetries), policy loss 1.476, value loss 0.054, 15s
+  iter 7: 3455 positions (27640 with symmetries), policy loss 1.544, value loss 0.091, 15s
+  iter 8: 3903 positions (31224 with symmetries), policy loss 1.628, value loss 0.080, 15s
+  iter 9: 4375 positions (35000 with symmetries), policy loss 1.646, value loss 0.142, 16s
+  iter 10: 4825 positions (38600 with symmetries), policy loss 1.654, value loss 0.048, 16s
+  iter 11: 5263 positions (42104 with symmetries), policy loss 1.548, value loss 0.046, 16s
+  iter 12: 5738 positions (45904 with symmetries), policy loss 1.699, value loss 0.103, 17s
+  iter 13: 6171 positions (49368 with symmetries), policy loss 1.676, value loss 0.098, 16s
+  iter 14: 6622 positions (52976 with symmetries), policy loss 1.599, value loss 0.081, 17s
+
+6x6_k4 -- win / draw / loss for US, 30 games each
+  opponent               policy alone (no search) policy + MCTS (320 sims)
+  alpha-beta d1          90.0 / 3.3 / 6.7         86.7 / 6.7 / 6.7
+  alpha-beta d2          36.7 / 6.7 / 56.7        53.3 / 16.7 / 30.0
+  alpha-beta d4          43.3 / 0.0 / 56.7        60.0 / 0.0 / 40.0
+  random                 100.0 / 0.0 / 0.0        100.0 / 0.0 / 0.0
+ALL-DONE-ZERO3

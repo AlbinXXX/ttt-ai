@@ -7,6 +7,7 @@ Mono uppercase labels, zero radius, zero shadows.
 """
 import html
 import os
+import sys
 import subprocess
 import tempfile
 
@@ -829,7 +830,4 @@ def to_pdf(html_text, stem):
 
 
 if __name__ == "__main__":
-    to_pdf(build_deck(), DECK)
-    to_pdf(build_notes(), NOTES)
-    print("  %s.pdf  (%d slides)" % (DECK, len(SLIDES)))
-    print("  %s.pdf" % NOTES)
+    sys.exit("Build with: python3 tools/build_site.py 5  (writes docs/week-05/)")

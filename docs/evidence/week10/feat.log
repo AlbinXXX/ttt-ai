@@ -1,0 +1,11 @@
+
+all search baselines verified
+--- same labels, same positions, only the input changes ---
+re-encoded 6x6_k4 as 'feat': 36594 rows, 324 inputs each (3s)
+done in 45s -- held-out top-1 agreement 0.8911
+GAMES, 160 per matchup, sides alternating (win / draw / loss for the classifier)
+  vs alpha-beta depth 1            81.9 / 13.8 / 4.4
+  vs alpha-beta depth 2            41.2 / 9.4 / 49.4
+  vs alpha-beta depth 4            46.9 / 1.2 / 51.9
+  vs random                        100.0 / 0.0 / 0.0
+ALL-DONE-FEAT

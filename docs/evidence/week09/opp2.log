@@ -1,0 +1,15 @@
+6x6_k4: 2388 distinct positions from 320 games vs alpha-beta d2
+  labelled   400 / 2388 at depth 4  (78s)
+  labelled   800 / 2388 at depth 4  (135s)
+  labelled  1200 / 2388 at depth 4  (208s)
+  labelled  1600 / 2388 at depth 4  (273s)
+  labelled  2000 / 2388 at depth 4  (357s)
+  merged: 2550 + 2388 = 4938 train rows, 450 held out (unchanged)
+  -> 36144 train rows out (7.3x), 450 held out, unrotated
+done in 35s -- held-out top-1 agreement 0.8000
+GAMES, 160 per matchup, sides alternating (win / draw / loss for the classifier)
+  vs alpha-beta depth 1            71.2 / 13.8 / 15.0
+  vs alpha-beta depth 2            27.5 / 3.1 / 69.4
+  vs alpha-beta depth 4            32.5 / 2.5 / 65.0
+  vs random                        100.0 / 0.0 / 0.0
+ALL-DONE-OPP2

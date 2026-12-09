@@ -10,9 +10,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Deliverables live under docs/; this file is a tool that writes them.
 DOCS = os.path.join(HERE, os.pardir, "docs")
-DOCS_SLIDES = os.path.join(DOCS, "slides")
-DOCS_REPORTS = os.path.join(DOCS, "reports")
-OUT = DOCS_REPORTS
 
 STUDENT = "Albin Rushiti"
 PROJECT = "Tic-Tac-Toe AI (Project Bank #36)"
@@ -247,31 +244,5 @@ WEEKS = [
 ]
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    for w in WEEKS:
-        body = render(w)
-        doc = ("<!doctype html><html><head><meta charset='utf-8'><title>Week %d</title>"
-               "<style>%s</style></head><body>%s</body></html>" % (w["week"], CSS, body))
-        name = "AlbinRushiti_Week%d_Report" % w["week"]
-        hp = os.path.join(OUT, name + ".html")
-        pdf = os.path.join(OUT, name + ".pdf")
-        with open(hp, "w") as fh:
-            fh.write(doc)
-        profile = tempfile.mkdtemp(prefix="chrome-form-")
-        subprocess.run(["chromium", "--headless", "--disable-gpu", "--no-sandbox",
-                        "--no-pdf-header-footer", "--user-data-dir=" + profile,
-                        "--virtual-time-budget=5000", "--print-to-pdf=" + pdf,
-                        "file://" + os.path.abspath(hp)],
-                       capture_output=True, timeout=120)
-        if not os.path.exists(pdf):
-            raise RuntimeError("failed to render %s" % pdf)
-        print("  %s.pdf" % name)
-    print("\nwrote %d forms to %s" % (len(WEEKS), OUT))
-    if not REPO:
-        print("  NOTE: set REPO at the top of this script once the repo is shared,"
-              " then re-run to stamp the link into every form.")
-
-
 if __name__ == "__main__":
-    main()
+    sys.exit("Build with: python3 tools/build_site.py 1 2 3 4 5 6  (writes docs/week-NN/)")
