@@ -1,3 +1,7 @@
+<a href="https://albinxxx.github.io/ttt-ai/"><img src="docs/readme/hero.svg" width="100%" alt="Tic-Tac-Toe AI: a classifier, not a search"></a>
+
+<p align="center"><img alt="ECS-609" src="https://img.shields.io/badge/ECS--609-Intro%20to%20AI-E6FF3D?style=for-the-badge&labelColor=0A0A0A"> <img alt="12 weeks" src="https://img.shields.io/badge/weekly%20decks-12-E6FF3D?style=for-the-badge&labelColor=0A0A0A"> <img alt="3x3" src="https://img.shields.io/badge/3%C3%973%20hard%20level-0%20losses%20(exhaustive)-E6FF3D?style=for-the-badge&labelColor=0A0A0A"> <img alt="6x6" src="https://img.shields.io/badge/6%C3%976%20self--play-beats%20alpha--beta-E6FF3D?style=for-the-badge&labelColor=0A0A0A"></p>
+
 # Tic-Tac-Toe AI — a neural move classifier
 
 ECS-609 Introduction to Artificial Intelligence · individual project #36 from the
@@ -12,9 +16,35 @@ four in a row) to find where it breaks and how to get past that.
 
 ## Weekly presentations
 
-Click **▶ Slides** to open the presentation in your browser (click or → to
-advance, F for fullscreen), or **PDF** for the same slides as a document.
-**Form** is that week's Weekly Project Progress Form.
+Click a card to open that week's presentation in the browser (click or &rarr; to
+advance, **F** for fullscreen). Under each card: the same slides as a **PDF**,
+and that week's **Weekly Project Progress Form**.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-01/AlbinRushiti_Week1_Presentation.html"><img src="docs/readme/week-01.svg" width="100%" alt="Week 1: Proposal"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-01/AlbinRushiti_Week1_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-01/AlbinRushiti_Week1_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-01/AlbinRushiti_Week1_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-02/AlbinRushiti_Week2_Presentation.html"><img src="docs/readme/week-02.svg" width="100%" alt="Week 2: Dataset"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-02/AlbinRushiti_Week2_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-02/AlbinRushiti_Week2_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-02/AlbinRushiti_Week2_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-03/AlbinRushiti_Week3_Presentation.html"><img src="docs/readme/week-03.svg" width="100%" alt="Week 3: Prototype"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-03/AlbinRushiti_Week3_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-03/AlbinRushiti_Week3_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-03/AlbinRushiti_Week3_Report.pdf">Progress form</a></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-04/AlbinRushiti_Week4_Presentation.html"><img src="docs/readme/week-04.svg" width="100%" alt="Week 4: Results"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-04/AlbinRushiti_Week4_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-04/AlbinRushiti_Week4_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-04/AlbinRushiti_Week4_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-05/AlbinRushiti_Week5_Presentation.html"><img src="docs/readme/week-05.svg" width="100%" alt="Week 5: Experiment"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-05/AlbinRushiti_Week5_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-05/AlbinRushiti_Week5_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-05/AlbinRushiti_Week5_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-06/AlbinRushiti_Week6_Presentation.html"><img src="docs/readme/week-06.svg" width="100%" alt="Week 6: Proof"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-06/AlbinRushiti_Week6_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-06/AlbinRushiti_Week6_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-06/AlbinRushiti_Week6_Report.pdf">Progress form</a></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-07/AlbinRushiti_Week7_Presentation.html"><img src="docs/readme/week-07.svg" width="100%" alt="Week 7: Bigger boards"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-07/AlbinRushiti_Week7_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-07/AlbinRushiti_Week7_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-07/AlbinRushiti_Week7_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-08/AlbinRushiti_Week8_Presentation.html"><img src="docs/readme/week-08.svg" width="100%" alt="Week 8: Audit"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-08/AlbinRushiti_Week8_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-08/AlbinRushiti_Week8_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-08/AlbinRushiti_Week8_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-09/AlbinRushiti_Week9_Presentation.html"><img src="docs/readme/week-09.svg" width="100%" alt="Week 9: Coverage"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-09/AlbinRushiti_Week9_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-09/AlbinRushiti_Week9_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-09/AlbinRushiti_Week9_Report.pdf">Progress form</a></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-10/AlbinRushiti_Week10_Presentation.html"><img src="docs/readme/week-10.svg" width="100%" alt="Week 10: Structure"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-10/AlbinRushiti_Week10_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-10/AlbinRushiti_Week10_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-10/AlbinRushiti_Week10_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Presentation.html"><img src="docs/readme/week-11.svg" width="100%" alt="Week 11: Self-play"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Report.pdf">Progress form</a></sub></td>
+<td width="33%" valign="top"><a href="https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Presentation.html"><img src="docs/readme/week-12.svg" width="100%" alt="Week 12: Final"></a><br><sub><b><a href="https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Presentation.html">&#9654; Slides</a></b> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Presentation.pdf">PDF</a> &nbsp;&middot;&nbsp; <a href="https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Report.pdf">Progress form</a></sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>The same twelve weeks as a list</b></summary>
 
 | Week | Topic | Presentation | PDF | Progress form |
 |---:|---|---|---|---|
@@ -31,9 +61,13 @@ advance, F for fullscreen), or **PDF** for the same slides as a document.
 | **11** | **Self-play** — Policy+value net with MCTS beats alpha-beta depth 2 and 4 (59-4-27, 61-2-27). | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Report.pdf) |
 | **12** | **Final** — The whole project, the claims I defend and what did not work. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Report.pdf) |
 
+</details>
+
 Every week ends on the course sequence **COMPLETED · EVIDENCE · NEXT**, and
 lists what is *not* verified. The raw measurements behind every number are in
 [`docs/evidence/`](docs/evidence/), organised by week.
+
+<img src="docs/readme/journey.svg" width="100%" alt="6x6: losses to a 2-ply search fall from 100% to 30% across weeks 7 to 11">
 
 ## Repository layout
 
@@ -43,6 +77,7 @@ docs/
   evidence/             raw output behind the numbers: 3x3 files at the top,
                         week07/ … week11/ for the larger-board work
   figures/              interface screenshots used in the slides
+  readme/               the animated SVGs on this page (tools/readme_art.py)
 src/        engine and models (runs on the model host)
   ttt.py          3x3 rules and the exact minimax oracle
   mnk.py          any n x n board, k in a row: minimax, alpha-beta, tactics, encodings
@@ -132,6 +167,7 @@ mechanism.
 ```sh
 python3 tools/build_site.py          # all 12 weeks into docs/week-NN/
 python3 tools/build_site.py 8        # one week
+python3 tools/readme_art.py          # the animated SVGs in this README
 ```
 
 Needs `chromium` for the PDFs. Speaker notes are written only to `presenter/`,
