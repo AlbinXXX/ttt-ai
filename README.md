@@ -1,88 +1,74 @@
 # Tic-Tac-Toe AI — a neural move classifier
 
 ECS-609 Introduction to Artificial Intelligence · individual project #36 from the
-approved Project Bank · Albin Rushiti
+approved Project Bank · Albin Rushiti · Tetovo group
 
-The opponent is a **classifier**, not a search. A 27–128–128–9 network maps a
-board to a probability distribution over the nine cells and plays the result.
-Minimax appears only in training: it labels the data. At play time no search runs.
+A tic-tac-toe opponent whose AI component is a **classifier, not a search**: a
+neural network maps the board to a probability for each cell and plays the
+result. Minimax only labels the training data. On the classic 3×3 board the
+hard level is **proven unbeatable** by walking every game an opponent could play.
+Weeks 7–11 take the same method to larger tic-tac-toe boards (4×4, 5×5, 6×6,
+four in a row) to find where it breaks and how to get past that.
 
-The model is hosted on a separate machine (Mac mini, Apple M4) and reached over
-one long-lived SSH connection. The game client holds the rules; the host holds
-the policy.
+## Weekly presentations
 
-```
-  laptop                                   Mac mini (your-host)
-  client/web.py  ──ssh -T──▶  python3 -u ~/ttt-ai/serve.py
-                    ◀─ one JSON line per move ─   model.npz (21,257 params)
-```
+Click **▶ Slides** to open the presentation in your browser (click or → to
+advance, F for fullscreen), or **PDF** for the same slides as a document.
+**Form** is that week's Weekly Project Progress Form.
 
+| Week | Topic | Presentation | PDF | Progress form |
+|---:|---|---|---|---|
+| **1** | **Proposal** — Problem, scope, KPIs and the measurement plan. No code yet. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-01/AlbinRushiti_Week1_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-01/AlbinRushiti_Week1_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-01/AlbinRushiti_Week1_Report.pdf) |
+| **2** | **Dataset & baseline** — All 4,520 positions enumerated and solved exactly; minimax and random baselines. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-02/AlbinRushiti_Week2_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-02/AlbinRushiti_Week2_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-02/AlbinRushiti_Week2_Report.pdf) |
+| **3** | **Prototype** — 27-128-128-9 classifier trained; playable game, model hosted on a separate machine. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-03/AlbinRushiti_Week3_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-03/AlbinRushiti_Week3_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-03/AlbinRushiti_Week3_Report.pdf) |
+| **4** | **Results** — 2,000 games per matchup; difficulty is one temperature; error analysis. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-04/AlbinRushiti_Week4_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-04/AlbinRushiti_Week4_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-04/AlbinRushiti_Week4_Report.pdf) |
+| **5** | **Experiment** — Capacity sweep: 96% accuracy still loses 29% of games. Classifier vs minimax. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-05/AlbinRushiti_Week5_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-05/AlbinRushiti_Week5_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-05/AlbinRushiti_Week5_Report.pdf) |
+| **6** | **Proof** — Exhaustive verification: 0 losses over 2,250 positions; 34/34 tests; defense prep. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-06/AlbinRushiti_Week6_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-06/AlbinRushiti_Week6_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-06/AlbinRushiti_Week6_Report.pdf) |
+| **7** | **Bigger boards** — Same method on 4x4, 5x5, 6x6; where it breaks; labels, symmetry, policy-guided search. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-07/AlbinRushiti_Week7_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-07/AlbinRushiti_Week7_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-07/AlbinRushiti_Week7_Report.pdf) |
+| **8** | **Audit** — A week 7 result withdrawn after finding a broken clock; move-ordering race. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-08/AlbinRushiti_Week8_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-08/AlbinRushiti_Week8_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-08/AlbinRushiti_Week8_Report.pdf) |
+| **9** | **Coverage** — Why a human still beat 6x6, diagnosed to one cell; DAgger round 2. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-09/AlbinRushiti_Week9_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-09/AlbinRushiti_Week9_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-09/AlbinRushiti_Week9_Report.pdf) |
+| **10** | **Structure** — Line-structure input: 6x6 losses to a 2-ply search 69.4% -> 49.4%. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-10/AlbinRushiti_Week10_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-10/AlbinRushiti_Week10_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-10/AlbinRushiti_Week10_Report.pdf) |
+| **11** | **Self-play** — Policy+value net with MCTS beats alpha-beta depth 2 and 4 (59-4-27, 61-2-27). | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-11/AlbinRushiti_Week11_Report.pdf) |
+| **12** | **Final** — The whole project, the claims I defend and what did not work. | [▶ Slides](https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Presentation.html) | [PDF](https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Presentation.pdf) | [Form](https://albinxxx.github.io/ttt-ai/docs/week-12/AlbinRushiti_Week12_Report.pdf) |
+
+Every week ends on the course sequence **COMPLETED · EVIDENCE · NEXT**, and
+lists what is *not* verified. The raw measurements behind every number are in
+[`docs/evidence/`](docs/evidence/), organised by week.
 
 ## Repository layout
 
 ```
-src/        the engine and the models -- this is what runs on the host
+docs/
+  week-01/ … week-12/   each week: presentation (.html + .pdf) and progress form (.pdf)
+  evidence/             raw output behind the numbers: 3x3 files at the top,
+                        week07/ … week11/ for the larger-board work
+  figures/              interface screenshots used in the slides
+src/        engine and models (runs on the model host)
   ttt.py          3x3 rules and the exact minimax oracle
-  mnk.py          generic m,n,k engine: minimax, alpha-beta, tactics, encodings
+  mnk.py          any n x n board, k in a row: minimax, alpha-beta, tactics, encodings
   train.py        3x3 supervised training
   bigboard.py     larger boards: sample, label, repair, augment, train, evaluate
-  zero.py         self-play: policy+value network with PUCT MCTS, no teacher
-  serve.py        model host -- one JSON line in, one move out
+  zero.py         self-play: policy+value network with MCTS (week 11)
+  serve.py        model host: one JSON line in, one move out
   evaluate.py     strength suite and the exhaustive proof
-  experiment.py   capacity sweep
-
-client/     what you actually play
-  play.py         terminal client
-  web.py          local web client (http://127.0.0.1:8787)
-  web/            the browser UI
-
-tests/      run these to check the claims
-  tests.py        3x3 behaviour suite
-  test_search.py  alpha-beta vs plain minimax, and vs the independent oracle
-  wincheck.py     tactical audit: wins, blocks, forks taken
-
+  experiment.py   capacity sweep (week 5)
+client/     the game: play.py (terminal), web.py + web/ (browser)
+tests/      tests.py (3x3), test_search.py (search vs oracle), wincheck.py (tactics audit)
 scripts/    batch runs executed on the host
-tools/      generators for the slides and the weekly progress forms
-docs/       course deliverables
-  slides/     presentations
-  reports/    weekly progress forms
-  evidence/   the raw measurement output the slides cite
-  figures/    screenshots used in the decks
+tools/      generators for every presentation, PDF and form (build_site.py)
 ```
 
-## Running it against your own host
-
-The machine details are not in the repository. Copy the example launcher and
-fill in your own:
+## Running it
 
 ```sh
-cp run-local.sh.example run-local.sh   # run-local.sh is gitignored
+cp run-local.sh.example run-local.sh   # fill in your own host; run-local.sh is gitignored
 ./run-local.sh                          # browser UI at http://127.0.0.1:8787
+python3 client/play.py                  # terminal game, same model
+python3 client/play.py --evaluate       # strength suite + exhaustive proof
 ```
 
-Or set them yourself:
-
-```sh
-export TTT_SSH_TARGET="user@your-host"
-export TTT_REMOTE_DIR="~/ttt-ai"
-python3 client/web.py
-```
-
-Copy `src/*.py` to `$TTT_REMOTE_DIR` on the host; that directory is flat and
+Copy `src/*.py` to the host directory named in `TTT_REMOTE_DIR`; it is flat and
 self-contained.
-
-## Playing
-
-```sh
-./run-local.sh              # browser UI
-python3 client/play.py      # terminal game, same model
-python3 client/play.py --ping      # what the host has loaded
-python3 client/play.py --evaluate  # strength suite + exhaustive proof
-```
-
-In the browser: click a cell or press `1`-`9`, `N` for a new game, `A` to
-analyse. A position can be reproduced with
-`?board=100020000&difficulty=hard&analyse=1`.
 
 ## Tests
 
@@ -141,30 +127,15 @@ opponent (86.2% vs 91.0%). What it adds is one calibrated distribution that
 yields three verified difficulty levels and a per-move confidence from a single
 mechanism.
 
-## Coursework deliverables
+## Rebuilding the presentations
 
-| | |
-|---|---|
-| `docs/slides/AlbinRushiti_TicTacToeAI_Presentation.html` | the talk: animated, click-through, self-contained |
-| `docs/slides/AlbinRushiti_TicTacToeAI_Notes.html` | speaker notes window; follows the deck, keep it on your own screen |
-| `docs/slides/AlbinRushiti_TicTacToeAI_Deck.pdf` | the same talk as a PDF, for submission |
-| `docs/slides/AlbinRushiti_Week{1..7}_Presentation.pdf` | the weekly decks, 16:9 |
-| `docs/reports/AlbinRushiti_Week{1..7}_Report.pdf` | the weekly progress forms |
-| `docs/evidence/test_log.csv` | 34 test cases, expected vs actual |
-| `docs/evidence/experiment_results.json` | raw numbers behind every table |
-| `docs/slides/AlbinRushiti_Week7_Talk_Presentation.html` | week 7 talk: animated, self-contained |
-| `docs/evidence/week7/` | every measurement the week 7 deck cites |
-| `docs/figures/` | interface screenshots used in the decks |
+```sh
+python3 tools/build_site.py          # all 12 weeks into docs/week-NN/
+python3 tools/build_site.py 8        # one week
+```
 
-Regenerate with `python3 tools/weekly_decks.py`, `python3 tools/weekly_forms.py`,
-`python3 tools/week7_pitch.py` (the week 7 talk) and
-`python3 tools/present.py week7_pitch` (its animated HTML and notes window).
-All of them write into `docs/`.
-
-The two HTML files talk to each other through the browser's shared storage for
-`file://` pages, so the notes window follows the deck with no server and no
-pop-up permission. Open the deck on the projector and the notes on your own
-screen; arrow keys work from either window.
+Needs `chromium` for the PDFs. Speaker notes are written only to `presenter/`,
+which is gitignored; the published slides and PDFs contain no notes.
 
 ## Data card
 

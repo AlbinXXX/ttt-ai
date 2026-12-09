@@ -1,0 +1,23 @@
+=============== 5x5 ===============
+5x5_k4: 798 distinct positions from 90 games vs alpha-beta d2
+  labelled   400 / 798 at depth 4  (15s)
+  merged: 8500 + 798 = 9298 train rows, 1500 held out (unchanged)
+  -> 67868 train rows out (7.3x), 1500 held out, unrotated
+done in 59s -- held-out top-1 agreement 0.8433
+GAMES, 120 per matchup, sides alternating (win / draw / loss for the classifier)
+  vs alpha-beta depth 1            49.2 / 46.7 / 4.2
+  vs alpha-beta depth 2            23.3 / 56.7 / 20.0
+  vs alpha-beta depth 4            29.2 / 40.0 / 30.8
+  vs random                        100.0 / 0.0 / 0.0
+=============== 6x6 ===============
+6x6_k4: 659 distinct positions from 90 games vs alpha-beta d2
+  labelled   400 / 659 at depth 4  (83s)
+  merged: 2550 + 659 = 3209 train rows, 450 held out (unchanged)
+  -> 24289 train rows out (7.6x), 450 held out, unrotated
+done in 24s -- held-out top-1 agreement 0.7489
+GAMES, 120 per matchup, sides alternating (win / draw / loss for the classifier)
+  vs alpha-beta depth 1            68.3 / 14.2 / 17.5
+  vs alpha-beta depth 2            23.3 / 0.8 / 75.8
+  vs alpha-beta depth 4            30.8 / 0.0 / 69.2
+  vs random                        100.0 / 0.0 / 0.0
+ALL-DONE-OPP

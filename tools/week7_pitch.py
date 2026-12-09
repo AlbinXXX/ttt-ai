@@ -6,7 +6,7 @@ lemon panels, Space Grotesk display, JetBrains Mono labels). This deck is the
 week 7 story: the method is taken off the solved board and made to fail, and
 then one change is found that gets past the failure.
 
-Every number comes from docs/evidence/week7/.
+Every number comes from docs/evidence/week07/.
 """
 import os
 import sys
@@ -752,7 +752,7 @@ slide("""
   <div class="ch3" style="margin-top:16px">Losses to a two-ply search</div>
   <p class="body sm" style="margin-top:14px">4&times;4 <b>14.6 &rarr; 0%%</b><br>5&times;5 <b>90 &rarr; 20%%</b><br>6&times;6 <b>100 &rarr; 75.8%%</b></p>
   <p class="body sm" style="margin-top:16px"><em>4&times;4 never loses. 5&times;5 now wins more than it loses. Both beat random 100&ndash;0.</em></p>
-  <p class="body sm" style="margin-top:16px; opacity:.6">docs/evidence/week7/</p>
+  <p class="body sm" style="margin-top:16px; opacity:.6">docs/evidence/week07/</p>
 </div>
 <div class="card lemon sb" style="grid-column:8/span 5; grid-row:1/span 8;">
   <div class="label sm" style="opacity:.75">Next</div>
@@ -821,8 +821,4 @@ def build_notes():
 
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
-    to_pdf(build_deck(), DECK)
-    to_pdf(build_notes(), NOTES)
-    print("  %s.pdf  (%d slides)" % (DECK, len(SLIDES)))
-    print("  %s.pdf" % NOTES)
+    sys.exit("Build with: python3 tools/build_site.py 7  (writes docs/week-07/)")
