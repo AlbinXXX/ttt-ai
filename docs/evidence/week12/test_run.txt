@@ -1,0 +1,25 @@
+# tests/test_search.py (laptop)
+1. alpha-beta vs plain minimax on 392 3x3 positions: same value and best move
+2. m,n,k engine vs the original ttt.py oracle: 365/365 positions agree
+3. alpha-beta vs plain minimax on 12 4x4 endgames: same value
+4. nodes to solve an empty 3x3: minimax 549945, alpha-beta 3262 (169x fewer)
+5. fast win check vs full board scan: 0 disagreements
+
+all search baselines verified
+
+# tests/tests.py (model host, deployed weights)
+34/34 passed -- wrote test_log.csv
+
+# tests/wincheck.py (model host, deployed weights)
+
+Immediate tactics, measured on the sampled positions
+
+  3x3_k3    win  2036 taken  99.3%  |  block  1342 made  90.8%  |  fork   171 taken  94.7%
+              anti-fork:   234 positions, stopped  57.3%   <- the weak rung
+  4x4_k4    win   610 taken 100.0%  |  block   726 made 100.0%  |  fork    32 taken 100.0%
+              anti-fork:    96 positions, stopped 100.0%   <- the weak rung
+  5x5_k4    win  1128 taken 100.0%  |  block   834 made 100.0%  |  fork   399 taken 100.0%
+              anti-fork:   478 positions, stopped 100.0%   <- the weak rung
+  6x6_k4    win  1208 taken 100.0%  |  block   700 made 100.0%  |  fork   508 taken 100.0%
+              anti-fork:   680 positions, stopped 100.0%   <- the weak rung
+

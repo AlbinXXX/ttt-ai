@@ -117,13 +117,13 @@ W12 = {
     "previous": "Consolidate the project, re-run the test suites from a clean checkout, and prepare the demonstration and the oral defense.",
     "completed": [
         "Consolidated twelve weeks into one final deck: the 3x3 result, the experiment, the scaling collapse, the fixes in order, self-play, and every negative result.",
-        "Re-ran tests/tests.py, tests/test_search.py and tests/wincheck.py before submission.",
+        "Re-ran all three suites: test_search.py 5 of 5 checks; tests.py 34 of 34 against the deployed weights; wincheck.py on all four boards. wincheck.py crashed on 6x6 because it predated the week 10 encoding; fixed to read the encoding from the model meta file, then 100% wins, blocks, forks and anti-forks on 4x4 to 6x6.",
         "Restructured the repository by week: docs/week-NN holds each week's presentation (HTML and PDF) and progress form; the README links every one.",
         "Wrote the AI-use disclosure and the defense answers, including the live modifications I can make without assistance.",
     ],
     "evidence": [
         "Week 12 final presentation submitted with this form.",
-        "README.md: one row per week with links to the deck, the PDF and the form; docs/evidence/ for every measurement cited.",
+        "README.md: one row per week with links to the deck, the PDF and the form; docs/evidence/ for every measurement cited; docs/evidence/week12/test_run.txt for the final test run.",
         wf.repo_line(),
     ],
     "decision": "The final deck leads with the claims I can prove (3x3 unbeatable, exhaustively) and separates them from the claims I can only sample (everything above 3x3), and it keeps the withdrawn and negative results in rather than leaving them out.",
