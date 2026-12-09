@@ -32,7 +32,7 @@ h1 { font-size: 13.2pt; letter-spacing: .04em; margin: 0; text-align: center; fo
 .ident td { padding: 1.5px 0; font-size: 9.2pt; vertical-align: top; }
 .ident td.lbl { width: 92px; color: #5f6368; }
 .ident td.val { font-weight: 700; }
-.ident td.r { width: 190px; }
+.ident td.r { width: 118px; }
 table.form { width: 100%; border-collapse: collapse; }
 table.form td { border: 1px solid #c9cdd2; padding: 5px 8px; vertical-align: top; }
 table.form td.k { width: 136px; background: #f1f3f4; font-weight: 700; font-size: 9pt; }
@@ -122,7 +122,7 @@ WEEKS = [
    repo_line(),
  ],
  "decision": "Minimax is the core method named in the project bank, but the course requires the AI component to be distinct from the non-AI baseline. I therefore use minimax as the exact baseline and as the source of training labels, and make the AI component a neural classifier that learns to reproduce optimal play from the board alone, with no search at play time. This keeps the required method in the project, gives a genuine learned component, and makes the optional extension (difficulty levels) fall out of the model's own probability distribution rather than from injected randomness.",
- "blocker": "None for the work itself. One item to confirm with the professor: that a learned classifier trained on minimax labels is accepted as the AI component, with minimax retained as the baseline. Weeks 1 to 6 are submitted together on this date because of the project change.",
+ "blocker": "None for the work itself. One item to confirm with the professor: that a learned classifier trained on minimax labels is accepted as the AI component, with minimax retained as the baseline.",
  "next": "Enumerate every reachable non-terminal position in the game, label each one with exact minimax values, and demonstrate the non-AI baseline producing results that can be checked by hand.",
  "score_n": 3,
  "score": "The canvas, scope and measurement plan are complete and defensible, but this week contains no implementation and therefore nothing I can demonstrate running.",
