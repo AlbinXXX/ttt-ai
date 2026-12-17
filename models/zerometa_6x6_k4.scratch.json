@@ -1,0 +1,9 @@
+{
+  "iters": 55,
+  "games": 150,
+  "sims": 100,
+  "positions": 20000,
+  "policy_loss": 1.9838258739358403,
+  "value_loss": 1.4332473725542585e-06,
+  "encoding": "feat"
+}

@@ -1,0 +1,14 @@
+{
+  "sizes": [
+    48,
+    256,
+    256,
+    16
+  ],
+  "heldout_top1": 0.9211111111111111,
+  "params": 82448,
+  "train_rows": 72835,
+  "test_rows": 1800,
+  "depth": 6,
+  "trained_s": 38.3
+}

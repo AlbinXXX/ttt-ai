@@ -87,6 +87,7 @@ src/        engine and models (runs on the model host)
   serve.py        model host: one JSON line in, one move out
   evaluate.py     strength suite and the exhaustive proof
   experiment.py   capacity sweep (week 5)
+models/     the trained weights (+ a .json of settings each); see models/README.md
 client/     the game: play.py (terminal), web.py + web/ (browser)
 tests/      tests.py (3x3), test_search.py (search vs oracle), wincheck.py (tactics audit)
 scripts/    batch runs executed on the host
